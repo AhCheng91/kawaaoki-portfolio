@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-ui="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Folio — Resume Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+        <rect x="2.5" y="7" width="23" height="28" rx="5" transform="rotate(-9 2.5 7)" fill="#baa6fc"/>
+        <rect x="9" y="2" width="24" height="30" rx="5" fill="#6e4ae5"/>
+        <path d="M15.5 11h11M15.5 17h8M15.5 23h4.8" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>Folio
+    </div>
+    <span class="divider file-divider"></span>
+    <div class="popup">
+      <button class="file-button" id="file-button" aria-label="Resume file options" title="Import, load sample, or clear" data-testid="file-menu" aria-controls="files" aria-expanded="false">
+        <span id="file-title">My Resume</span><i data-icon="down"></i>
+      </button>
+      <div class="menu" id="files" hidden>
+        <button data-action="import" data-testid="import"><i data-icon="upload"></i>Import JSON backup</button>
+        <button data-action="sample" data-testid="load-sample"><i data-icon="file"></i>Load sample resume</button>
+        <hr>
+        <button data-action="clear" data-testid="clear-all" class="danger"><i data-icon="trash"></i>Clear all</button>
+      </div>
+    </div>
+    <input hidden type="file" accept=".json,application/json" id="import-file" data-testid="import-file">
+    <div class="save" id="save" role="status"></div>
+    <div class="actions">
+      <button id="undo" class="icon-button" data-testid="undo" title="Undo (Ctrl / ⌘ Z)" aria-label="Undo" disabled><i data-icon="undo"></i></button>
+      <button id="redo" class="icon-button" data-testid="redo" title="Redo (Ctrl / ⌘ Y)" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+      <span class="divider"></span>
+      <button class="icon-button" id="ui" data-testid="ui-theme" aria-label="Switch appearance"></button>
+      <button id="jump" class="icon-button" data-testid="jump-preview" title="Preview resume" aria-label="Preview resume"><i data-icon="eye"></i><span>Preview</span></button>
+      <button class="outline" data-action="print" id="print" data-testid="print"><i data-icon="printer"></i>Print</button>
+      <div class="popup">
+        <button class="primary" id="export" data-testid="export" aria-controls="exports" aria-expanded="false">
+          <i data-icon="download"></i><span>Export</span><i data-icon="down"></i>
+        </button>
+        <div class="menu right" id="exports" hidden>
+          <button data-action="print" data-testid="export-pdf"><i data-icon="printer"></i>Print / Save as PDF</button>
+          <button data-action="txt" data-testid="export-text"><i data-icon="text"></i>Plain text (ATS)</button>
+          <button data-action="md" data-testid="export-markdown"><i data-icon="file"></i>Markdown</button>
+          <button data-action="json" data-testid="export-json"><i data-icon="code"></i>JSON backup</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="studio">
+    <aside class="editor" aria-label="Resume editor" data-testid="editor">
+      <nav class="tabs" aria-label="Editor panels">
+        <button data-tab="content" data-testid="content-tab" aria-pressed="true"><i data-icon="edit"></i>Content</button>
+        <button data-tab="design" data-testid="design-tab" aria-pressed="false"><i data-icon="palette"></i>Design</button>
+        <button data-tab="sections" data-testid="sections-tab" aria-pressed="false"><i data-icon="layers"></i>Sections</button>
+      </nav>
+      <div class="editor-scroll" id="editor-scroll">
+        <button id="score" class="score" data-testid="completeness" title="Go to the next suggestion">
+          <span class="meter"><svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true">
+            <circle cx="24" cy="24" r="20.5"></circle>
+            <circle id="ring" cx="24" cy="24" r="20.5" pathLength="100"></circle>
+          </svg><b id="percentage"></b></span>
+          <span><strong>Resume strength</strong><small id="hint"></small></span><i data-icon="right"></i>
+        </button>
+        <div id="panel" data-testid="panel"></div>
+      </div>
+    </aside>
+    <section class="workspace" aria-label="A4 preview" data-testid="preview">
+      <div class="controls">
+        <div id="themes" class="segmented themes" role="group" aria-label="Resume theme">
+          <button data-theme="slate" data-testid="theme-slate"><span class="mini"></span>Slate</button>
+          <button data-theme="nord" data-testid="theme-nord"><span class="mini"></span>Nord</button>
+          <button data-theme="mono" data-testid="theme-mono"><span class="mini"></span>Mono</button>
+        </div>
+        <div class="zoom-tools">
+          <div class="segmented zoom">
+            <button id="minus" data-testid="zoom-out" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+            <div class="popup">
+              <button id="zoom" data-testid="zoom" aria-controls="zooms" aria-expanded="false" aria-label="Zoom level"><span id="level"></span><i data-icon="down"></i></button>
+              <div class="menu right" id="zooms" hidden>
+                <button data-zoom="fit" data-testid="zoom-fit">Fit</button>
+                <button data-zoom="75" data-testid="zoom-75">75%</button>
+                <button data-zoom="100" data-testid="zoom-100">100%</button>
+              </div>
+            </div>
+            <button id="plus" data-testid="zoom-in" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+          </div>
+          <button id="expand" class="segmented" data-testid="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Resume pages">
+        <div id="sheet-frame">
+          <div id="pages" data-testid="a4-pages"></div>
+        </div>
+      </div>
+      <div id="page-info" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="confirm" data-testid="confirm" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <h2 id="dialog-title"></h2><p id="dialog-message"></p>
+    <form method="dialog"><button class="outline" value="cancel" autofocus>Cancel</button><button class="primary" id="accept" data-testid="confirm-accept" value="ok">Continue</button></form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

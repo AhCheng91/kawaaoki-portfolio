@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Create, save and print professional invoices and quotes offline.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Invoice &amp; Quote Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7v-2a1.5 1.5 0 0 1 1.5-1.5H9L12 7h7.5A1.5 1.5 0 0 1 21 8.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h12l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v6h9V3M7 21v-8h10v8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6M9 12h5"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5M8 8h3M8 12h1M12 16l.6-3.5 7-7a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1 0 1.4l-7 7Z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 5c1.2 6 2.5 7 8 8-5.5 1-6.8 2-8 8-1.2-6-2.5-7-8-8 5.5-1 6.8-2 8-8ZM19 2v6m-3-3h6"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m-11 9v-5h5m10.8-4a8 8 0 0 0-14.3-3m-1.3 7a8 8 0 0 0 14.3 3"/></symbol>
+      <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m3 21 4.4-1 13-13a2 2 0 0 0 0-3L20 3.6a2 2 0 0 0-3 0l-13 13ZM14.5 6l3.5 3.5"/></symbol>
+      <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5.5 6l1 14a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12S5 5 12 5s10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6ZM17 11.5h.5"/></symbol>
+      <symbol id="forma" viewBox="0 0 40 40">
+        <g fill="currentColor">
+          <path id="petal" d="M17.7 1h4.6v16L20 21l-2.3-4Z"/>
+          <use href="#petal" transform="rotate(30 20 20)"/>
+          <use href="#petal" transform="rotate(60 20 20)"/>
+          <use href="#petal" transform="rotate(90 20 20)"/>
+          <use href="#petal" transform="rotate(120 20 20)"/>
+          <use href="#petal" transform="rotate(150 20 20)"/>
+          <use href="#petal" transform="rotate(180 20 20)"/>
+          <use href="#petal" transform="rotate(210 20 20)"/>
+          <use href="#petal" transform="rotate(240 20 20)"/>
+          <use href="#petal" transform="rotate(270 20 20)"/>
+          <use href="#petal" transform="rotate(300 20 20)"/>
+          <use href="#petal" transform="rotate(330 20 20)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#00624a" d="m3 9 18-8a3 3 0 0 1 4 3v23l-18 8a3 3 0 0 1-4-3Z"/>
+        <path fill="#36ce98" d="M3 9 29 5q4-.6 4 4v17L8 32q-5 1-5-3Z"/>
+        <path fill="#008760" d="M3 9h19q4 0 4 4v17q0 4-4 4H7q-4 0-4-4Z"/>
+        <path stroke="white" stroke-width="2.5" stroke-linecap="round" d="M9 16h11M9 21h7M9 26h4"/>
+      </svg>
+      Invoice Studio
+    </div>
+    <span class="bar brand-divider"></span>
+    <button id="newDoc" aria-label="New invoice" class="btn plain" title="New invoice"><svg><use href="#i-add"/></svg><span>New invoice</span></button>
+    <button id="drafts" aria-label="Saved drafts" class="btn plain" title="Saved drafts"><svg><use href="#i-folder"/></svg><span>Drafts</span><b id="count" hidden></b></button>
+    <button id="theme" class="icon" aria-pressed="false" aria-label="Dark theme"><svg><use href="#i-moon"/></svg></button>
+    <span class="bar action-divider"></span>
+    <div class="actions">
+      <button id="mobilePreview" class="btn"><svg><use href="#i-eye"/></svg>Preview</button>
+      <button id="save" class="btn"><svg><use href="#i-save"/></svg>Save draft</button>
+      <div class="split">
+        <button id="print" class="btn primary" aria-label="Download PDF / Print" title="Download PDF / Print"><svg><use href="#i-download"/></svg>Download PDF</button>
+        <button id="more" class="icon primary" aria-label="More export and import options" aria-expanded="false" aria-controls="menu"><svg><use href="#i-down"/></svg></button>
+        <div id="menu" hidden>
+          <button id="printMenu"><svg><use href="#i-print"/></svg>Print / Save as PDF</button>
+          <button id="csv"><svg><use href="#i-table"/></svg>Export items as CSV</button>
+          <button id="json"><svg><use href="#i-code"/></svg>Export JSON</button>
+          <button id="restore"><svg><use href="#i-upload"/></svg>Import JSON</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="editor" id="editor" aria-label="Document editor">
+      <div class="editor-inner">
+        <div class="row mode-row">
+          <div class="segment" role="group" aria-label="Document type">
+            <button id="invoice" aria-pressed="true"><svg><use href="#i-invoice"/></svg>Invoice</button>
+            <button id="quote" aria-pressed="false"><svg><use href="#i-quote"/></svg>Quote</button>
+          </div>
+          <button class="link" id="sample"><svg><use href="#i-spark"/></svg>Load sample</button>
+        </div>
+        <h1>Document details</h1>
+        <div class="fields">
+          <div><label id="numberLabel" for="number">Invoice number</label>
+            <span class="control">
+              <input id="number" maxlength="36" autocomplete="off" required>
+              <button type="button" class="icon" id="generate" aria-label="Generate next number" title="Generate next number"><svg><use href="#i-refresh"/></svg></button>
+            </span>
+          </div>
+          <label>Currency
+            <span class="control select-field">
+              <span id="flag" aria-hidden="true"></span>
+              <select id="currency"></select>
+              <svg><use href="#i-down"/></svg>
+            </span>
+          </label>
+          <label>Issue date
+            <span class="control date-field">
+              <span aria-hidden="true" id="issueText"></span>
+              <input type="date" id="issueDate" max="9999-12-31" required>
+              <svg><use href="#i-date"/></svg>
+            </span>
+          </label>
+          <label><span id="dueLabel">Due date</span>
+            <span class="control date-field">
+              <span aria-hidden="true" id="dueText"></span>
+              <input type="date" id="dueDate" max="9999-12-31" required>
+              <svg><use href="#i-date"/></svg>
+            </span>
+          </label>
+        </div>
+        <div class="contacts">
+          <div>
+            <h2>From</h2>
+            <button id="from" aria-haspopup="dialog" class="contact" title="Edit business details and logo"></button>
+          </div>
+          <div>
+            <h2 id="toLabel">Bill to</h2>
+            <button id="to" aria-haspopup="dialog" class="contact" title="Edit client details"></button>
+          </div>
+        </div>
+        <section class="items-section">
+          <div class="row item-heading">
+            <h2>Line items</h2>
+            <button id="add" class="btn mint"><svg><use href="#i-add"/></svg>Add item</button>
+          </div>
+          <div class="item-grid columns" aria-hidden="true">
+            <span>Description</span><span>Qty / Unit</span><span>Unit price</span><span>Amount</span>
+          </div>
+          <div id="items"></div>
+        </section>
+        <section class="adjustments">
+          <h2>Adjustments</h2>
+          <div class="fields">
+            <div>
+              <label for="discount">Discount</label>
+              <div class="control">
+                <input id="discount" type="number" inputmode="decimal" min="0" step="0.01">
+                <select aria-label="Discount type" id="discountMode">
+                  <option value="percent">%</option>
+                  <option value="fixed" id="fixed">USD</option>
+                </select>
+              </div>
+            </div>
+            <label>Tax rate<span class="control"><input id="tax" type="number" min="0" max="100" step="0.01" inputmode="decimal"><span>%</span></span></label>
+            <label>Shipping / fee<span class="control"><span id="feeSign"></span><input id="shipping" type="number" min="0" step="0.01" inputmode="decimal"></span></label>
+          </div>
+          <p id="discountHelp" class="hint" hidden>Discount capped at the subtotal.</p>
+        </section>
+        <label class="notes-field">Notes &amp; terms
+          <textarea id="notes" rows="3" maxlength="1500" placeholder="Add payment instructions or a message to your client"></textarea>
+        </label>
+        <section aria-label="Totals" class="editor-summary" id="summary" aria-live="polite"></section>
+      </div>
+    </section>
+
+    <section class="preview" id="preview" aria-label="Live preview">
+      <div class="preview-head">
+        <div class="live"><span></span>Live preview</div>
+        <div class="zoom">
+          <button id="zoomOut" class="icon" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+          <button id="zoomReset" title="Fit page width" aria-label="Fit page width">100%</button>
+          <button id="zoomIn" class="icon" aria-label="Zoom in"><svg><use href="#i-add"/></svg></button>
+        </div>
+        <button id="expand" class="icon" aria-label="Expand preview" title="Expand preview"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Preview page">
+        <article class="paper" id="paper">
+          <header class="paper-header">
+            <div id="paperBrand"></div>
+            <div class="paper-title">
+              <h2 id="paperType"></h2>
+              <div id="paperNumber"></div>
+            </div>
+          </header>
+          <div class="parties">
+            <section><h3>From</h3><div id="sender"></div></section>
+            <section><h3 id="recipientLabel">Bill to</h3><div id="client"></div></section>
+          </div>
+          <div class="dates">
+            <div><h3>Issue date</h3><strong id="issued"></strong></div>
+            <div><h3 id="deadlineLabel">Due date</h3><strong id="deadline"></strong></div>
+            <div><h3 id="balanceLabel">Amount due</h3><strong id="balance"></strong></div>
+          </div>
+          <table>
+            <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
+            <tbody id="lines"></tbody>
+          </table>
+          <div id="paperTotals"></div>
+          <section class="paper-notes" id="terms"><h3>Notes &amp; terms</h3><div id="paperNotes"></div></section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="contactDialog" aria-labelledby="contactTitle">
+    <form id="contactForm" novalidate>
+      <div class="row"><h2 id="contactTitle"></h2><button class="icon" data-dismiss type="button" aria-label="Cancel"><svg><use href="#i-close"/></svg></button></div>
+      <section id="logoSection">
+        <div class="logo-row">
+          <div id="logoView"></div>
+          <div>
+            <div class="logo-buttons">
+              <button type="button" class="btn" id="upload"><svg><use href="#i-upload"/></svg>Upload logo</button>
+              <button type="button" class="link" id="removeLogo">Remove</button>
+            </div>
+            <p class="hint">PNG, JPG, GIF or WebP up to 5 MB</p>
+          </div>
+        </div>
+        <input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <p id="imageError" class="error" role="alert"></p>
+      </section>
+      <p class="hint">Enter a company or a contact name. Other fields are optional.</p>
+      <label>Company<input id="company" maxlength="80" autocomplete="organization"></label>
+      <label>Contact name<input id="name" maxlength="80" autocomplete="name"></label>
+      <label>Email<input id="email" maxlength="160" type="email" autocomplete="email"></label>
+      <label>Address<textarea id="address" rows="3" maxlength="320" autocomplete="street-address"></textarea></label>
+      <footer><button class="btn" type="button" data-dismiss>Cancel</button><button id="applyContact" class="btn primary">Apply changes</button></footer>
+    </form>
+  </dialog>
+  <dialog id="saveDialog" aria-labelledby="saveTitle">
+    <form id="draftForm">
+      <h2 id="saveTitle">Save draft</h2>
+      <label>Draft name<input id="draftName" required pattern=".*\S.*" maxlength="80" title="Enter a draft name"></label>
+      <p class="hint" id="storageHelp">Stored only in this browser. Export JSON for a portable backup.</p>
+      <p class="error" id="saveError" role="alert"></p>
+      <footer><button class="btn" type="button" data-dismiss>Cancel</button><button id="saveCopy" type="button" class="btn" hidden>Save as new</button><button id="confirmSave" class="btn primary">Save draft</button></footer>
+    </form>
+  </dialog>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <div class="row"><h2 id="libraryTitle">Saved drafts</h2><button class="icon" data-dismiss aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <p class="hint" id="libraryInfo"></p>
+    <div id="draftList"></div>
+    <p id="libraryError" class="error" role="alert"></p>
+  </dialog>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <form id="importForm">
+      <h2 id="importTitle">Import JSON</h2>
+      <p class="hint">Choose a document exported from Invoice Studio, or paste its JSON below.</p>
+      <input type="file" id="jsonFile" aria-label="Choose JSON file" accept=".json,application/json">
+      <label>Document JSON<textarea rows="7" id="paste" maxlength="1200000" spellcheck="false"></textarea></label>
+      <p id="importError" class="error" role="alert"></p>
+      <footer><button type="button" class="btn" data-dismiss>Cancel</button><button class="btn primary">Import document</button></footer>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" aria-labelledby="question">
+    <h2 id="question"></h2><p id="explain"></p>
+    <footer><button class="btn" data-dismiss>Cancel</button><button id="proceed" class="btn primary">Continue</button></footer>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

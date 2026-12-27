@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Data quality · messy_customers.csv · Tidemark</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142e2f;--soft:#4e6565;--pale:#eff3ee;--line:#dfe6df;--accent:#006a58}
+body{margin:0;background:#f4f5ef;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+main,footer{max-width:1200px;padding:0 40px;margin:auto}
+header,.brand,.row,.legend,.score,.stats,.value,.metric,.pair,.key{display:flex;align-items:center;gap:12px}
+header,.row,.value,.metric{justify-content:space-between}
+header{padding:32px 0}
+.brand{font-weight:700;letter-spacing:-1.2px;font-size:26px;gap:8px}
+.brand svg{width:35px}
+.stamp,.chip,code,.label,.tag,small,th,.n{font:600 12px/1.5 'Courier New',monospace}
+.stamp,.label,th{text-transform:uppercase;letter-spacing:1.2px}
+.stamp,.label,.n{color:var(--accent)}
+.stamp{border:1px solid #bdd3c5;padding:7px 14px;border-radius:32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,4.6vw,65px);line-height:1;letter-spacing:-.06em}
+h2{font-size:23px;letter-spacing:-.8px;line-height:1.2}
+p,small,footer{color:var(--soft)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#083934;padding:44px 46px;color:white;margin-bottom:18px}
+.hero svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.hero .row{gap:36px}
+.hero .label{color:#b8ecab;margin-bottom:14px}
+.hero p{color:#daece4;margin-top:20px;overflow-wrap:anywhere}
+.hero code{font-size:14px}
+.hero b{color:#d1fa99}
+.score{gap:28px;margin-right:20px}
+.ring{width:170px;height:170px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#cafa92 var(--pc),#36655b 0)}
+.circle{display:grid;align-content:center;text-align:center;border-radius:100%;width:148px;height:148px;background:#083934}
+.circle strong{font-size:48px;letter-spacing:-3px;line-height:1.1}
+.circle small{color:#c5e2d5;font-size:12px}
+.before{font-size:32px;letter-spacing:-1px}
+.before small{color:#d2e7df;display:block;letter-spacing:0}
+.stats,.pair{gap:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.card{background:white;border:1px solid var(--line);box-shadow:0 3px 7px #14352b03;border-radius:18px;min-width:0;padding:26px;margin-bottom:16px}
+.stats .card{padding:22px 24px}
+.metric{color:var(--soft);font-size:14px;font-weight:bold}
+.metric .n{font-size:11px;background:var(--pale);padding:4px 7px;border-radius:7px}
+.value{font-size:38px;line-height:1.1;letter-spacing:-1.8px;margin:12px 0 7px;font-weight:bold;font-variant-numeric:tabular-nums}
+.card p{font-size:14px;margin-top:7px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.key{margin-bottom:8px;gap:7px}
+.key .n{margin-right:6px}
+.chip,.tag{border-radius:6px;padding:4px 8px;color:#0b6351;background:#e7f4eb;display:inline-block;letter-spacing:0}
+.warn{color:#8c4610;background:#fcf0d8}
+.legend{gap:20px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:16px}
+.legend span:before{content:"";display:inline-block;height:9px;width:9px;border-radius:3px;margin-right:6px;background:#067561}
+.legend span:first-child:before{background:#acc7bc}
+.bars{margin-top:23px}
+.bar{display:grid;gap:12px;align-items:center;grid-template-columns:125px 1fr 45px;margin:13px 0;font-size:14px}
+.track{height:10px;border-radius:3px;background:var(--pale)}
+.track i{display:block;background:#067561;width:var(--amount);height:100%;border-radius:3px}
+.track i.dim{background:#acc7bc}
+.track i.amber{background:#edac4d}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;margin:18px -26px -8px;padding:0 26px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);min-width:90px;max-width:340px;overflow-wrap:anywhere;vertical-align:middle}
+th{color:var(--soft);background:#f4f6f1;white-space:nowrap;font-size:11px}
+td:first-child{font-weight:600}
+td small{display:block;font-weight:400}
+td.orig{white-space:pre-wrap;color:var(--soft);font-family:monospace}
+td.end,th.end{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f9faf6}
+.empty{background:#f5f8f3;border-radius:12px;padding:16px;margin-top:16px;color:var(--soft)}
+.footer{padding:20px 0 40px;font-size:13px}
+.footer strong{color:var(--ink)}
+.footer p{margin-top:8px}
+@media(max-width:940px){
+  main,footer{padding-inline:24px}.hero{padding:34px}.score{margin:0}.stats{grid-template-columns:1fr 1fr;gap:0 14px}
+  .pair{display:block}.ring{width:138px;height:138px}.circle{width:118px;height:118px}.circle strong{font-size:37px}
+}
+@media(max-width:700px){
+  main,footer{padding-inline:14px}header{padding:22px 0}.stamp{font-size:10px;padding:5px 9px}
+  .hero{padding:26px}.hero .row{display:block}.score{margin-top:26px;justify-content:space-around}
+  .stats{gap:0 10px}.stats .card{padding:16px 13px}.stats .n{display:none}
+  .card{padding:20px;margin-bottom:12px}.value{font-size:30px}
+  .scroll{margin-inline:-20px;padding-inline:20px}.bar{grid-template-columns:100px 1fr 36px}
+  .card .row{align-items:start;flex-wrap:wrap}.metric{font-size:13px}.card p{font-size:13px}
+}
+@media print{
+  body{background:white;print-color-adjust:exact}main,footer{padding:0}.hero,.stats,.pair{break-inside:avoid}
+  .scroll{overflow:visible;padding:0;margin:10px 0}table{table-layout:fixed}td,th{font-size:9px;padding:4px;min-width:0;white-space:normal}
+  .preview table{font-size:8px}.card{box-shadow:none}
+}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true">
+<rect width="36" height="36" rx="11" fill="#006a58"/><path d="M6 14Q12 7 18 13T30 12M6 20Q12 13 18 19T30 18M6 26Q12 19 18 25T30 24" fill="none" stroke="#cff697" stroke-width="2.6"/></svg>
+Tidemark</div><span class="stamp">Cleanup report</span></header>
+<section class="hero"><svg viewBox="0 0 1100 260" preserveAspectRatio="none" fill="none" stroke="#9de9b5" stroke-opacity=".12" aria-hidden="true"><path d="M245 300q-120-240 120-228t120-194"/><path d="M258 300q-120-240 120-228t120-194"/><path d="M271 300q-120-240 120-228t120-194"/><path d="M284 300q-120-240 120-228t120-194"/><path d="M297 300q-120-240 120-228t120-194"/><path d="M310 300q-120-240 120-228t120-194"/><path d="M323 300q-120-240 120-228t120-194"/><path d="M336 300q-120-240 120-228t120-194"/><path d="M349 300q-120-240 120-228t120-194"/><path d="M362 300q-120-240 120-228t120-194"/><path d="M375 300q-120-240 120-228t120-194"/><path d="M388 300q-120-240 120-228t120-194"/><path d="M401 300q-120-240 120-228t120-194"/><path d="M414 300q-120-240 120-228t120-194"/><path d="M427 300q-120-240 120-228t120-194"/><path d="M440 300q-120-240 120-228t120-194"/><path d="M453 300q-120-240 120-228t120-194"/><path d="M466 300q-120-240 120-228t120-194"/><path d="M479 300q-120-240 120-228t120-194"/><path d="M492 300q-120-240 120-228t120-194"/><path d="M505 300q-120-240 120-228t120-194"/><path d="M518 300q-120-240 120-228t120-194"/><path d="M531 300q-120-240 120-228t120-194"/><path d="M544 300q-120-240 120-228t120-194"/><path d="M557 300q-120-240 120-228t120-194"/><path d="M570 300q-120-240 120-228t120-194"/><path d="M583 300q-120-240 120-228t120-194"/><path d="M596 300q-120-240 120-228t120-194"/><path d="M609 300q-120-240 120-228t120-194"/><path d="M622 300q-120-240 120-228t120-194"/><path d="M635 300q-120-240 120-228t120-194"/><path d="M648 300q-120-240 120-228t120-194"/><path d="M661 300q-120-240 120-228t120-194"/><path d="M674 300q-120-240 120-228t120-194"/><path d="M687 300q-120-240 120-228t120-194"/><path d="M700 300q-120-240 120-228t120-194"/><path d="M713 300q-120-240 120-228t120-194"/><path d="M726 300q-120-240 120-228t120-194"/><path d="M739 300q-120-240 120-228t120-194"/><path d="M752 300q-120-240 120-228t120-194"/><path d="M765 300q-120-240 120-228t120-194"/><path d="M778 300q-120-240 120-228t120-194"/><path d="M791 300q-120-240 120-228t120-194"/><path d="M804 300q-120-240 120-228t120-194"/><path d="M817 300q-120-240 120-228t120-194"/><path d="M830 300q-120-240 120-228t120-194"/><path d="M843 300q-120-240 120-228t120-194"/><path d="M856 300q-120-240 120-228t120-194"/><path d="M869 300q-120-240 120-228t120-194"/><path d="M882 300q-120-240 120-228t120-194"/><path d="M895 300q-120-240 120-228t120-194"/><path d="M908 300q-120-240 120-228t120-194"/><path d="M921 300q-120-240 120-228t120-194"/><path d="M934 300q-120-240 120-228t120-194"/><path d="M947 300q-120-240 120-228t120-194"/><path d="M960 300q-120-240 120-228t120-194"/><path d="M973 300q-120-240 120-228t120-194"/></svg><div class="row">
+<div><div class="label">Quality overview</div><h1>Data health</h1>
+<p><code>messy_customers.csv</code><br>CSV · UTF-8 BOM · comma</p></div>
+<div class="score"><div class="before"><small>Before</small>57%
+<small><b>+27 pts</b></small></div>
+<div class="ring" style="--pc:84%"><div class="circle">
+<strong>84%</strong><small>After cleanup</small></div></div></div></div></section>
+<section class="stats"><div class="card"><div class="metric">Rows kept<span class="n">01</span></div><div class="value">64</div><p>of 72 input rows</p></div><div class="card"><div class="metric">Duplicates<span class="n">02</span></div><div class="value">8</div><p>removed before filling</p></div><div class="card"><div class="metric">Missing fixed<span class="n">03</span></div><div class="value">14</div><p>3 still empty</p></div><div class="card"><div class="metric">Headers changed<span class="n">04</span></div><div class="value">8</div><p>of 8 columns</p></div></section>
+<div class="pair"><section class="card"><div class="key"><span class="n">01</span><h2>Before &amp; after</h2></div>
+<p>238 values cleaned · 5 encoding repairs</p>
+<div class="bars"><div class="bar">Rows in<div class="track"><i class="dim" style="--amount:100.00%"></i></div><b>72</b></div><div class="bar">Rows out<div class="track"><i class="" style="--amount:88.89%"></i></div><b>64</b></div><div class="bar">Empty cells in<div class="track"><i class="dim" style="--amount:100.00%"></i></div><b>19</b></div><div class="bar">Empty cells out<div class="track"><i class="" style="--amount:15.79%"></i></div><b>3</b></div></div><div class="legend"><span>Original</span><span>Cleaned</span></div>
+</section><section class="card"><div class="key"><span class="n">02</span><h2>Needs review</h2></div>
+<p>7 output rows with 7 flags</p>
+<div class="bars"><div class="bar">Invalid email<div class="track"><i class="amber" style="--amount:100.00%"></i></div><b>2</b></div><div class="bar">Invalid phone<div class="track"><i class="amber" style="--amount:100.00%"></i></div><b>2</b></div><div class="bar">Invalid date<div class="track"><i class="amber" style="--amount:50.00%"></i></div><b>1</b></div><div class="bar">Ambiguous date<div class="track"><i class="amber" style="--amount:50.00%"></i></div><b>1</b></div><div class="bar">IQR outlier<div class="track"><i class="amber" style="--amount:50.00%"></i></div><b>1</b></div></div></section></div>
+<section class="card"><div class="key"><span class="n">03</span><h2>Column profile</h2></div>
+<p>Cleaned counts changes before deduplication. Empty counts cover the full input and final output.</p><div class="scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col" class="end">Cleaned</th><th scope="col" class="end">Empty in</th><th scope="col" class="end">Filled</th><th scope="col" class="end">Empty out</th><th scope="col">Review</th></tr></thead><tbody><tr><td>full_name<small>was  Full   Name </small></td><td><span class="chip">text</span></td><td class="end">10</td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td>—</td></tr><tr><td>email<small>was  Email </small></td><td><span class="chip">email</span></td><td class="end">12</td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td><span class="chip warn">2 invalid email</span></td></tr><tr><td>phone<small>was Phone</small></td><td><span class="chip">phone</span></td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td><span class="chip warn">2 invalid phone</span></td></tr><tr><td>join_date<small>was Join Date</small></td><td><span class="chip">date</span></td><td class="end">61</td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td><span class="chip warn">1 invalid date</span> <span class="chip warn">1 ambiguous date</span></td></tr><tr><td>customer_tier<small>was Customer  Tier</small></td><td><span class="chip">category</span></td><td class="end">2</td><td class="end">2</td><td class="end">0</td><td class="end">2</td><td>—</td></tr><tr><td>lifetime_spend<small>was Lifetime Spend</small></td><td><span class="chip">float</span></td><td class="end">71</td><td class="end">16</td><td class="end">14</td><td class="end">0</td><td><span class="chip warn">1 IQR outlier</span></td></tr><tr><td>subscribed<small>was  Subscribed </small></td><td><span class="chip">boolean</span></td><td class="end">72</td><td class="end">0</td><td class="end">0</td><td class="end">0</td><td>—</td></tr><tr><td>notes<small>was Notes </small></td><td><span class="chip">category</span></td><td class="end">10</td><td class="end">1</td><td class="end">0</td><td class="end">1</td><td>—</td></tr></tbody></table></div></section>
+<section class="card"><div class="key"><span class="n">04</span><h2>Change log</h2></div><p>Examples from the original records, numbered from one.</p><div class="scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th scope="col">Record</th><th scope="col">Field</th><th scope="col" class="orig">Source</th><th scope="col">Cleaned</th></tr></thead><tbody><tr><td>1</td><td>full_name</td><td class="orig">  JosÃ©   Ortega </td><td>José Ortega</td></tr><tr><td>1</td><td>email</td><td class="orig"> JOSE.ORTEGA@MAIL.EXAMPLE </td><td>jose.ortega@mail.example</td></tr><tr><td>1</td><td>join_date</td><td class="orig">01/13/2025</td><td>2025-01-13</td></tr><tr><td>1</td><td>lifetime_spend</td><td class="orig">$317.14</td><td>317.14</td></tr><tr><td>1</td><td>subscribed</td><td class="orig">0</td><td>false</td></tr><tr><td>1</td><td>notes</td><td class="orig">  Clientâ€™s   first   order </td><td>Client&#x27;s first order</td></tr><tr><td>4</td><td>lifetime_spend</td><td class="orig"><small>Missing</small></td><td>866.18</td></tr><tr><td>8</td><td>lifetime_spend</td><td class="orig"><small>Missing</small></td><td>866.18</td></tr><tr><td>13</td><td>lifetime_spend</td><td class="orig"><small>Missing</small></td><td>866.18</td></tr></tbody></table></div></section>
+<section class="card"><div class="key"><span class="n">05</span><h2>Duplicate matches</h2></div><p>4 exact · 2 key · 2 fuzzy · First matching record wins.</p><div class="scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th scope="col">Removed</th><th scope="col">Kept</th><th scope="col">Match</th><th scope="col">Sample</th></tr></thead><tbody><tr><td>65</td><td>2</td><td><span class="chip">exact</span></td><td>olivia.wells@mail.example</td></tr><tr><td>66</td><td>4</td><td><span class="chip">exact</span></td><td>theo.cooper@mail.example</td></tr><tr><td>69</td><td>30</td><td><span class="chip">key</span></td><td>andre.moreau@mail.example</td></tr><tr><td>70</td><td>42</td><td><span class="chip">key</span></td><td>lisa.flores@mail.example</td></tr><tr><td>71</td><td>63</td><td><span class="chip">fuzzy</span></td><td>dylan.reidd@mail.example</td></tr><tr><td>72</td><td>7</td><td><span class="chip">fuzzy</span></td><td>zoe.harpr@mail.example</td></tr></tbody></table></div></section>
+<section class="card"><div class="key"><span class="n">06</span><h2>Review queue</h2></div>
+<p>Up to eight examples. Check the source before correcting these values.</p><div class="scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th scope="col">Record</th><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Review</th></tr></thead><tbody><tr><td>9</td><td>phone</td><td>555-02</td><td><span class="chip warn">invalid phone</span></td></tr><tr><td>10</td><td>lifetime_spend</td><td>28900</td><td><span class="chip warn">IQR outlier</span></td></tr><tr><td>11</td><td>email</td><td>eric.lin@mail</td><td><span class="chip warn">invalid email</span></td></tr><tr><td>15</td><td>email</td><td>anya.singh.mail.example</td><td><span class="chip warn">invalid email</span></td></tr><tr><td>23</td><td>join_date</td><td>2025-02-29</td><td><span class="chip warn">invalid date</span></td></tr><tr><td>29</td><td>phone</td><td>call office</td><td><span class="chip warn">invalid phone</span></td></tr><tr><td>38</td><td>join_date</td><td>03/04/2025</td><td><span class="chip warn">ambiguous date</span></td></tr></tbody></table></div></section>
+<section class="card preview"><div class="key"><span class="n">07</span><h2>Cleaned preview</h2></div><p>First six rows · Scroll across for more fields.</p><div class="scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th scope="col">full_name</th><th scope="col">email</th><th scope="col">phone</th><th scope="col">join_date</th><th scope="col">customer_tier</th><th scope="col">lifetime_spend</th><th scope="col">subscribed</th><th scope="col">notes</th><th scope="col">_flags</th></tr></thead><tbody><tr><td>José Ortega</td><td>jose.ortega@mail.example</td><td>(202) 555-0100</td><td>2025-01-13</td><td>Trade</td><td>317.14</td><td>false</td><td>Client&#x27;s first order</td><td><small>Missing</small></td></tr><tr><td>Olivia Wells</td><td>olivia.wells@mail.example</td><td>+1 202 555 0101</td><td>2025-02-14</td><td>Home</td><td>499.06</td><td>false</td><td>&quot;Blue&quot; gift box</td><td><small>Missing</small></td></tr><tr><td>María Peña</td><td>maria.pena@mail.example</td><td>202.555.0102</td><td>2025-03-15</td><td>Home</td><td>1447.04</td><td>true</td><td>Prefers paper receipts</td><td><small>Missing</small></td></tr><tr><td>Theo Cooper</td><td>theo.cooper@mail.example</td><td>2025550103</td><td>2025-04-16</td><td>Home</td><td>866.18</td><td>true</td><td>Call after 4 pm</td><td><small>Missing</small></td></tr><tr><td>Lucia Bell</td><td>lucia.bell@mail.example</td><td>(202) 555-0104</td><td>2025-05-17</td><td>Trade</td><td>1116.27</td><td>true</td><td>Prefers paper receipts</td><td><small>Missing</small></td></tr><tr><td>Ravi Nair</td><td>ravi.nair@mail.example</td><td>+1 202 555 0105</td><td>2025-06-18</td><td>Home</td><td>866.46</td><td>false</td><td>Call after 4 pm</td><td><small>Missing</small></td></tr></tbody></table></div></section>
+<div class="footer"><strong>Run details</strong><p>Imputation median · exact duplicates · key email · similarity ≥ 96% · lowercase emails · snake case · flags exported</p>
+<p>3 blank lines skipped · 0 incomplete records dropped · 8 source columns</p>
+<p>Score = share of unique, complete rows with no review flags, rounded to a whole percent. An empty result scores zero.
+Outliers use 1.5 × IQR on observed values after deduplication and before filling. Missing cells are counted separately.</p>
+<p>Generated locally by Tidemark. The report contains source data. Share it only with authorized recipients.</p></div>
+</main></body></html>

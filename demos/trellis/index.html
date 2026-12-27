@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Trellis · Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path fill="#10b795" d="M2 7a4 4 0 0 1 4-4h25l-5 8H2z"/>
+          <path fill="#00987f" d="M3 14h21l-5 8H3z"/>
+          <path fill="#006958" d="M3 25h14l-4 6H7a4 4 0 0 1-4-4z"/>
+        </svg>Trellis
+      </div>
+      <nav aria-label="Workspace">
+        <button id="boardTab" data-testid="board-tab" data-action="board" aria-pressed="true"><i data-icon="board"></i>Board</button>
+        <button id="sprintTab" data-testid="sprint-tab" data-action="sprint" aria-pressed="false"><i data-icon="chart"></i>Sprint</button>
+      </nav>
+      <div class="utilities">
+        <span class="storage" id="status"></span>
+        <button class="plain" id="files" data-action="files" data-testid="file-menu" aria-label="Import / Export" aria-expanded="false"><i data-icon="transfer"></i><span>Import / Export</span><i data-icon="down"></i></button>
+        <button class="square" id="theme" data-action="theme" data-testid="theme-toggle" aria-label="Theme" title="Theme" aria-expanded="false"></button>
+        <div id="owner"></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="boardView" aria-label="Project board">
+      <div class="heading">
+        <div class="project">
+          <h1><button data-action="project" data-testid="board-menu" id="boardName" aria-expanded="false"></button></h1>
+          <div id="team" aria-label="Filter by team member"></div>
+        </div>
+        <div class="tools">
+          <label class="search"><i data-icon="search"></i><input type="search" autocomplete="off" id="query" data-testid="search" placeholder="Search cards..." aria-label="Search cards"><kbd>/</kbd></label>
+          <button class="btn" data-action="filters" id="filterButton" data-testid="filters" aria-expanded="false" aria-label="Filters"><i data-icon="filter"></i><span>Filters</span></button>
+          <button class="btn primary" data-action="new" data-testid="add-card"><i data-icon="plus"></i>New card</button>
+        </div>
+      </div>
+      <div class="overview panel" id="overview" data-testid="sprint-overview"></div>
+      <div class="subbar">
+        <div id="showing" aria-live="polite" data-testid="showing"></div>
+        <div class="layout">
+          <label class="switch"><input type="checkbox" id="hide" data-testid="hide-done"><span></span>Hide done</label>
+          <button class="square" data-action="density" data-testid="density" id="density" title="Compact cards" aria-label="Compact cards" aria-pressed="false"><i data-icon="density"></i></button>
+          <button class="plain" data-action="addLane" data-testid="add-lane"><i data-icon="plus"></i>Add lane</button>
+        </div>
+      </div>
+      <div id="chips" data-testid="active-filters"></div>
+      <div id="lanes" data-testid="lanes" aria-label="Kanban lanes"></div>
+    </section>
+    <section id="sprintView" data-testid="sprint-panel" aria-label="Sprint details" hidden></section>
+  </main>
+  <div id="popup" hidden></div>
+  <dialog id="modal" data-testid="dialog" aria-labelledby="dialogTitle">
+    <form id="editor">
+      <div class="dialogHead"><h2 id="dialogTitle"></h2><button type="button" class="square" aria-label="Close" data-action="cancel"><i data-icon="x"></i></button></div>
+      <div id="fields"></div>
+      <div id="error" role="alert"></div>
+      <footer id="actions"></footer>
+    </form>
+  </dialog>
+  <input type="file" id="file" data-testid="file-input" hidden>
+  <div id="toast" role="status"></div>
+</body>
+</html>

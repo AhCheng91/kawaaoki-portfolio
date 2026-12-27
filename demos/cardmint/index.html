@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data: blob:; object-src 'none'; connect-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline' file:">
+  <title>Cardmint · Business card studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lib/sanitize.js" defer></script>
+  <script src="lib/qr.js" defer></script>
+  <script src="lib/vcard.js" defer></script>
+  <script src="lib/templates.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 40 40" width="39" height="39" fill="none" aria-hidden="true">
+        <g transform="rotate(-12 20 20)"><rect x="3" y="7" width="31" height="23" rx="5" fill="#101d1b"/></g>
+        <rect x="7" y="12" width="32" height="23" rx="5" fill="#3AE9AE" stroke="white" stroke-width="1.5"/>
+        <path d="M13 21h10m-10 5h6" stroke="#101d1b" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M31 18q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5" fill="#101d1b"/>
+      </svg>
+      Cardmint
+    </h1>
+    <div class="actions">
+      <span id="saved"><i data-icon="cloud"></i><span id="save-label">Draft saved</span></span>
+      <div class="history">
+        <button id="undo" aria-label="Undo" title="Undo" data-testid="undo" disabled><i data-icon="undo"></i></button>
+        <button id="redo" aria-label="Redo" title="Redo" data-testid="redo" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div class="exporter">
+        <button id="export" data-testid="export" aria-expanded="false" aria-controls="downloads"><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+        <div id="downloads" hidden>
+          <button id="png" data-testid="export-png"><i data-icon="image"></i><span>Download PNG<small id="dimensions"></small></span></button>
+          <button id="svg" data-testid="export-svg"><i data-icon="layers"></i><span>Download SVG<small>Scalable vector artwork</small></span></button>
+          <button id="vcf" data-testid="export-vcf"><i data-icon="user"></i><span>Download .vcf<small>Save to contacts</small></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <aside aria-label="Card editor">
+      <nav aria-label="Edit your card">
+        <button data-panel="design" data-testid="tab-design" aria-pressed="true"><i data-icon="sliders"></i>Design</button>
+        <button data-panel="contact" data-testid="tab-contact" aria-pressed="false"><i data-icon="user"></i>Contact</button>
+        <button data-panel="qr" data-testid="tab-qr" aria-pressed="false"><i data-icon="qr"></i>QR code</button>
+      </nav>
+      <div id="panels">
+        <section id="design">
+          <h2>Templates</h2>
+          <div id="templates"></div>
+          <div class="subhead">
+            <h2>Color palette</h2>
+            <button id="reset" data-testid="reset-colors" title="Reset to template defaults"><i data-icon="reset"></i>Reset</button>
+          </div>
+          <div id="palettes" aria-label="Color presets"></div>
+          <div id="colors"></div>
+        </section>
+        <section id="contact" hidden>
+          <h2>Contact details</h2>
+          <div id="fields"></div>
+          <div class="subhead"><h2>Social links</h2><span>Up to 3</span></div>
+          <div id="socials"></div>
+          <button id="add-link" data-testid="add-social"><i data-icon="plus"></i>Add social link</button>
+        </section>
+        <section id="qr" hidden>
+          <div class="setting">
+            <h2 id="qr-heading">Show QR code</h2>
+            <button role="switch" aria-checked="true" id="show-qr" aria-labelledby="qr-heading" data-testid="show-qr"></button>
+          </div>
+          <div id="qr-options">
+            <h3>Scan destination</h3>
+            <div id="targets">
+              <button data-target="website" data-testid="target-website"><i data-icon="globe"></i>Website</button>
+              <button data-target="email" data-testid="target-email"><i data-icon="mail"></i>Email</button>
+              <button data-target="phone" data-testid="target-phone"><i data-icon="phone"></i>Phone</button>
+              <button data-target="vcard" data-testid="target-vcard"><i data-icon="user"></i>vCard</button>
+            </div>
+            <p id="target-info"></p>
+            <label class="field">Error correction
+              <select id="level" data-testid="qr-level">
+                <option value="L">Low (L) · 7%</option>
+                <option value="M">Medium (M) · 15%</option>
+                <option value="Q">Quartile (Q) · 25%</option>
+                <option value="H">High (H) · 30%</option>
+              </select>
+            </label>
+            <p>Higher correction helps a code scan after damage, but leaves less room for data.</p>
+            <button id="edit-destination" data-testid="edit-destination"><i data-icon="pen"></i>Edit contact details</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+    <section class="workspace" aria-label="Live preview">
+      <div class="bar">
+        <div class="formats" aria-label="Format">
+          <button data-format="card" aria-pressed="true" data-testid="format-card"><i data-icon="card"></i>Card</button>
+          <button data-format="poster" aria-pressed="false" data-testid="format-poster"><i data-icon="poster"></i>Poster</button>
+        </div>
+        <button id="expand" title="Expand preview" aria-label="Expand preview" data-testid="expand"><i data-icon="expand"></i></button>
+      </div>
+      <div class="stage">
+        <div id="preview" data-testid="preview"></div>
+        <div id="meta" data-testid="qr-meta" role="status"></div>
+      </div>
+      <div class="zoom" aria-label="Zoom">
+        <button id="out" aria-label="Zoom out" data-testid="zoom-out"><i data-icon="minus"></i></button>
+        <button id="fit" data-testid="zoom-fit" title="Reset zoom">100%</button>
+        <button id="in" aria-label="Zoom in" data-testid="zoom-in"><i data-icon="plus"></i></button>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

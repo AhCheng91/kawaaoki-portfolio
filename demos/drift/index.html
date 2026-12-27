@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Drift — Focus studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="i-studio" viewBox="0 0 24 24"><path d="M3 8v8m4.5-12v16M12 7v10m4.5-15v20M21 9v6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-6m8 6V4m8 16V9" stroke-width="2.8"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></symbol>
+      <symbol id="i-system" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.5 4 10 2h4l.5 2 3 1.7 2-.6 2 3.5L20 10v4l1.5 1.4-2 3.5-2-.6-3 1.7-.5 2h-4l-.5-2-3-1.7-2 .6-2-3.5L4 14v-4L2.5 8.6l2-3.5 2 .6Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+      <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 6v5h5m-5 0a9 9 0 1 1 2.2 7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.9c0-1.8 1.4-2.4 2.9-1.5l11 7c1.3.8 1.3 2.3 0 3.2l-11 7c-1.6.9-2.9.1-2.9-1.5Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5.2q0-2 2-.8l9.3 6.5q1.5 1.1 0 2.2L7 19.6q-2 1.2-2-.8Z"/><path d="M20 5v14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 15.5a4.5 4.5 0 0 1 0-8.8A6.5 6.5 0 0 1 17.4 8a4 4 0 0 1 1.7 7.7M9 14l-2 4m6-3-3 6m7-6-2.5 5"/></symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16a4.6 4.6 0 0 1-1-9A6.5 6.5 0 0 1 17.5 8a4 4 0 0 1 .5 8h-1M13.5 10 9 16h5l-3.5 6"/></symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 1 0-3-3m-4 7h15a3 3 0 1 0-3-3M2 16h10a3 3 0 1 1-3 3"/></symbol>
+      <symbol id="i-waveform" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+      <symbol id="i-bars" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-8v6m4-10v14m4-12v10m4-7v4"/></symbol>
+      <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c.8 5-6 6-5 11-1.9-.8-2.7-2.7-2.7-4.1C-.4 18 8.2 23.5 14.4 21.5 22.5 19 21 9 13 2Z"/><path d="M10 21c-2-3 2.6-4.7 3-8 3.3 3 4 6 1 8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16 16 4a2.8 2.8 0 1 1 4 4L8 20l-5 1Zm10-10 4 4"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v6a5.5 5.5 0 0 1-11 0Zm0 2H2v1q0 5 5 5m10 0q5 0 5-5V5h-4.5M12 15v4m-5 2h10"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#studio" aria-label="Drift studio">
+        <svg viewBox="0 0 38 36" width="38" height="36" aria-hidden="true"><path d="M3 16v6m6.4-13v18m6.4-23v27m6.4-21v16m6.4-19v15M35 13v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg>
+        Drift
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#studio" aria-current="location"><svg><use href="#i-studio"/></svg>Studio</a>
+        <a href="#insights"><svg><use href="#i-chart"/></svg>Insights</a>
+        <a href="#history"><svg><use href="#i-history"/></svg>History</a>
+      </nav>
+      <div class="tools">
+        <div class="themes" role="group" aria-label="Theme">
+          <button data-testid="theme-light" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg><use href="#i-sun"/></svg></button>
+          <button data-testid="theme-dark" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg><use href="#i-moon"/></svg></button>
+          <button data-testid="theme-system" data-theme-choice="system" aria-pressed="true" aria-label="System theme" title="System theme"><svg><use href="#i-system"/></svg></button>
+        </div>
+        <button id="preferences" data-testid="settings" aria-label="Settings and backup" title="Settings and backup" class="icon"><svg><use href="#i-gear"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="studio">
+    <div class="studio-grid">
+      <section class="card timer" aria-label="Focus timer" data-testid="timer">
+        <svg class="landscape" aria-hidden="true" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="twilight" x2="0" y2="1">
+              <stop stop-color="#111b41"/><stop offset=".29" stop-color="#304782"/>
+              <stop offset=".48" stop-color="#847bc4"/><stop offset=".61" stop-color="#ffafab"/>
+              <stop offset=".74" stop-color="#797cb4"/><stop offset="1" stop-color="#111b36"/>
+            </linearGradient>
+            <linearGradient id="lake" x2="0" y2="1">
+              <stop stop-color="#aca6d8"/><stop offset=".28" stop-color="#4e5c94"/>
+              <stop offset="1" stop-color="#101931"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#fff0c9" stop-opacity=".38"/><stop offset=".35" stop-color="#ffd4db" stop-opacity=".14"/><stop offset="1" stop-color="#ffdfce" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="haze" x2="0" y2="1">
+              <stop stop-color="#17284e" stop-opacity="0"/><stop offset="1" stop-color="#101a34"/>
+            </linearGradient>
+            <path id="spark" d="M0-4 .65-.65 4 0 .65.65 0 4-.65.65-4 0-.65-.65Z" fill="#fff"/>
+            <path id="pine" d="M0 0 2 10 1 9 4 16 2 15 6 23 3 22 8 32 4 30 9 38 5 37 11 46 6 44 13 55 8 53 14 62 7 60 16 70 9 68 18 80 11 78 19 88 8 86 1 88 1 100-1 100-1 88-12 86-18 89-10 77-17 79-9 68-16 71-7 59-14 62-7 51-12 54-6 44-11 46-4 36-9 38-4 30-7 32-3 22-6 23-2 15-4 16-1 9-2 10Z"/>
+            <g id="forest">
+              <use href="#pine" transform="translate(0 -22) scale(0.22)"/>
+              <use href="#pine" transform="translate(4 -23) scale(0.23)"/>
+              <use href="#pine" transform="translate(8 -35) scale(0.35)"/>
+              <use href="#pine" transform="translate(12 -35) scale(0.35)"/>
+              <use href="#pine" transform="translate(16 -19) scale(0.19)"/>
+              <use href="#pine" transform="translate(20 -34) scale(0.34)"/>
+              <use href="#pine" transform="translate(24 -21) scale(0.21)"/>
+              <use href="#pine" transform="translate(28 -35) scale(0.35)"/>
+              <use href="#pine" transform="translate(32 -18) scale(0.18)"/>
+              <use href="#pine" transform="translate(36 -21) scale(0.21)"/>
+              <use href="#pine" transform="translate(40 -34) scale(0.34)"/>
+              <use href="#pine" transform="translate(44 -37) scale(0.37)"/>
+              <use href="#pine" transform="translate(48 -19) scale(0.19)"/>
+              <use href="#pine" transform="translate(52 -18) scale(0.18)"/>
+              <use href="#pine" transform="translate(56 -16) scale(0.16)"/>
+              <use href="#pine" transform="translate(60 -31) scale(0.31)"/>
+              <use href="#pine" transform="translate(64 -20) scale(0.20)"/>
+              <use href="#pine" transform="translate(68 -37) scale(0.37)"/>
+              <use href="#pine" transform="translate(72 -23) scale(0.23)"/>
+              <use href="#pine" transform="translate(76 -14) scale(0.14)"/>
+              <use href="#pine" transform="translate(80 -27) scale(0.27)"/>
+              <use href="#pine" transform="translate(84 -18) scale(0.18)"/>
+              <use href="#pine" transform="translate(88 -35) scale(0.35)"/>
+              <use href="#pine" transform="translate(92 -33) scale(0.33)"/>
+              <use href="#pine" transform="translate(96 -14) scale(0.14)"/>
+              <use href="#pine" transform="translate(100 -22) scale(0.22)"/>
+            </g>
+          </defs>
+          <path fill="url(#twilight)" d="M0 0h520v460H0Z"/>
+          <circle cx="418" cy="123" r="114" fill="url(#glow)"/>
+          <path d="M424 103a21 21 0 1 0 14 30 18 18 0 0 1-14-30" fill="#fff4cc"/>
+          <g fill="white">
+            <circle cx="150" cy="27" r=".6" opacity=".9"/>
+            <circle cx="461" cy="196" r=".7" opacity=".4"/>
+            <circle cx="439" cy="177" r=".6" opacity=".6"/>
+            <circle cx="120" cy="94" r=".8" opacity=".9"/>
+            <circle cx="459" cy="147" r=".8" opacity=".8"/>
+            <circle cx="138" cy="118" r=".9" opacity=".8"/>
+            <circle cx="454" cy="143" r=".5" opacity=".5"/>
+            <circle cx="207" cy="51" r=".8" opacity=".5"/>
+            <circle cx="470" cy="73" r=".8" opacity=".5"/>
+            <circle cx="405" cy="39" r=".8" opacity=".6"/>
+            <circle cx="241" cy="55" r=".9" opacity=".5"/>
+            <circle cx="134" cy="24" r=".7" opacity=".8"/>
+            <circle cx="474" cy="105" r=".4" opacity=".8"/>
+            <circle cx="434" cy="17" r=".5" opacity=".4"/>
+            <circle cx="509" cy="212" r=".9" opacity=".9"/>
+            <circle cx="455" cy="169" r=".6" opacity=".4"/>
+            <circle cx="423" cy="194" r=".6" opacity=".9"/>
+            <circle cx="359" cy="57" r=".9" opacity=".9"/>
+            <circle cx="383" cy="139" r=".9" opacity=".8"/>
+            <circle cx="140" cy="186" r=".8" opacity=".4"/>
+            <circle cx="508" cy="60" r=".8" opacity=".3"/>
+            <circle cx="39" cy="97" r=".8" opacity=".8"/>
+            <circle cx="349" cy="52" r=".6" opacity=".4"/>
+            <circle cx="114" cy="63" r=".5" opacity=".3"/>
+            <circle cx="439" cy="170" r=".8" opacity=".7"/>
+            <circle cx="39" cy="118" r=".6" opacity=".8"/>
+            <circle cx="94" cy="140" r=".4" opacity=".4"/>
+            <circle cx="318" cy="37" r=".7" opacity=".5"/>
+            <circle cx="79" cy="126" r=".8" opacity=".5"/>
+            <circle cx="36" cy="7" r=".6" opacity=".5"/>
+            <circle cx="485" cy="63" r=".9" opacity=".4"/>
+            <circle cx="32" cy="102" r=".8" opacity=".8"/>
+            <circle cx="149" cy="72" r=".7" opacity=".8"/>
+            <circle cx="220" cy="72" r=".7" opacity=".7"/>
+            <circle cx="39" cy="87" r=".7" opacity=".6"/>
+            <circle cx="88" cy="23" r=".4" opacity=".7"/>
+            <circle cx="4" cy="173" r=".6" opacity=".4"/>
+            <circle cx="460" cy="129" r=".8" opacity=".6"/>
+            <circle cx="340" cy="21" r=".6" opacity=".7"/>
+            <circle cx="445" cy="41" r=".5" opacity=".9"/>
+            <circle cx="53" cy="34" r=".6" opacity=".9"/>
+            <circle cx="160" cy="61" r=".6" opacity=".5"/>
+            <circle cx="397" cy="80" r=".4" opacity=".5"/>
+            <circle cx="131" cy="31" r=".6" opacity=".6"/>
+            <circle cx="452" cy="155" r=".8" opacity=".6"/>
+            <circle cx="44" cy="95" r=".8" opacity=".5"/>
+            <circle cx="132" cy="211" r=".4" opacity=".5"/>
+            <circle cx="128" cy="7" r=".5" opacity=".9"/>
+            <circle cx="153" cy="28" r=".7" opacity=".5"/>
+            <circle cx="72" cy="94" r=".6" opacity=".9"/>
+            <circle cx="218" cy="18" r=".9" opacity=".4"/>
+            <circle cx="451" cy="55" r=".8" opacity=".6"/>
+            <circle cx="55" cy="146" r=".4" opacity=".3"/>
+            <circle cx="140" cy="142" r=".6" opacity=".7"/>
+            <circle cx="406" cy="82" r=".5" opacity=".7"/>
+            <circle cx="305" cy="72" r=".4" opacity=".5"/>
+            <circle cx="53" cy="13" r=".5" opacity=".8"/>
+            <circle cx="15" cy="33" r=".8" opacity=".8"/>
+            <circle cx="277" cy="29" r=".6" opacity=".9"/>
+            <circle cx="434" cy="47" r=".8" opacity=".9"/>
+            <circle cx="41" cy="34" r=".4" opacity=".5"/>
+            <circle cx="482" cy="105" r=".6" opacity=".4"/>
+            <circle cx="308" cy="6" r=".8" opacity=".3"/>
+            <circle cx="265" cy="76" r=".6" opacity=".4"/>
+            <circle cx="426" cy="46" r=".7" opacity=".6"/>
+            <circle cx="267" cy="45" r=".7" opacity=".7"/>
+            <circle cx="474" cy="55" r=".7" opacity=".8"/>
+            <circle cx="487" cy="54" r=".4" opacity=".7"/>
+            <circle cx="35" cy="129" r=".8" opacity=".4"/>
+            <circle cx="128" cy="32" r=".4" opacity=".7"/>
+            <circle cx="136" cy="84" r=".4" opacity=".6"/>
+            <circle cx="56" cy="60" r=".9" opacity=".8"/>
+            <circle cx="438" cy="12" r=".8" opacity=".3"/>
+            <circle cx="54" cy="193" r=".8" opacity=".6"/>
+            <circle cx="263" cy="63" r=".7" opacity=".3"/>
+            <circle cx="96" cy="68" r=".6" opacity=".7"/>
+            <circle cx="516" cy="8" r=".8" opacity=".6"/>
+            <circle cx="52" cy="140" r=".9" opacity=".6"/>
+            <circle cx="13" cy="31" r=".6" opacity=".4"/>
+            <circle cx="477" cy="215" r=".6" opacity=".9"/>
+            <circle cx="136" cy="180" r=".6" opacity=".8"/>
+            <circle cx="95" cy="71" r=".9" opacity=".4"/>
+            <circle cx="128" cy="191" r=".5" opacity=".7"/>
+            <circle cx="106" cy="20" r=".8" opacity=".8"/>
+            <circle cx="145" cy="162" r=".9" opacity=".7"/>
+          </g>
+          <use href="#spark" x="53" y="102"/><use href="#spark" x="124" y="158"/>
+          <use href="#spark" x="368" y="87"/><use href="#spark" x="457" y="178"/>
+          <use href="#spark" x="88" y="199"/><use href="#spark" x="280" y="22"/>
+          <path fill="#ffcbd3" opacity=".19" d="m0 187 16 4 31 2 32 6 51 5-66-1-64-7Zm520 2-55 5-42 8-34 2 62 1 69-6ZM0 220l130 5 45 4-95-1Zm520 0-140 8 48 2 92-6Z"/>
+          <path fill="#766fae" d="M0 209 4 212 8 212 12 214 16 215 20 217 24 216 28 215 32 219 36 219 40 219 41 220 45 218 49 218 53 217 57 218 61 218 65 218 69 215 72 217 76 215 80 219 84 220 88 222 92 225 96 224 100 226 104 227 108 231 112 235 116 236 120 236 124 238 128 240 129 238 133 239 137 238 141 235 145 233 149 232 153 228 157 227 161 223 165 228 169 227 173 229 177 231 181 235 185 239 189 238 193 243 197 244 201 245 205 248 209 251 213 251 217 255 221 256 225 261 229 263 233 265 237 265 241 270 245 270 249 272 253 274 256 278 260 276 264 273 268 270 272 270 276 266 280 266 284 261 288 259 292 257 296 257 300 253 304 254 308 251 312 246 316 246 318 245 322 244 326 248 330 247 334 247 338 249 342 249 346 252 350 249 354 253 358 252 361 254 365 251 369 248 373 243 377 239 381 239 385 236 389 232 393 227 397 225 399 224 403 225 407 226 411 227 415 228 418 229 422 226 426 223 430 221 434 219 438 215 442 216 446 212 450 208 454 206 458 203 462 200 466 201 470 197 472 195 476 196 480 199 484 199 488 199 492 201 496 202 500 207 504 207 508 206 512 209 516 209 520 212V310H0Z"/>
+          <path fill="#555c9a" d="M0 183 4 184 8 187 12 188 16 193 20 192 24 197 28 197 32 203 36 202 40 205 43 208 47 208 51 205 55 207 59 205 63 205 64 204 68 206 72 211 76 212 80 215 84 217 88 222 92 223 96 229 100 229 104 231 108 234 111 238 115 240 119 241 123 244 127 244 131 247 135 247 139 249 143 251 147 253 149 251 153 253 157 253 161 250 165 252 169 251 173 249 177 251 181 248 185 250 189 252 193 252 197 256 201 258 205 259 209 262 213 267 217 268 221 269 225 271 229 276 233 279 237 275 241 273 245 272 249 272 253 270 257 272 261 267 265 269 269 265 273 267 277 263 281 264 285 262 289 262 293 259 297 263 301 263 305 263 309 263 313 268 317 266 321 269 322 267 326 266 330 265 334 264 338 263 342 261 346 258 350 258 354 256 358 254 362 252 366 250 370 248 374 248 378 244 382 243 386 243 387 240 391 243 395 241 399 245 403 245 404 246 408 245 412 240 416 238 420 239 424 238 428 235 432 234 436 233 440 231 442 231 446 231 450 234 454 232 458 234 459 237 463 231 467 231 471 229 475 227 479 226 483 224 487 225 491 221 495 223 499 218 503 219 507 217 511 217 515 214 519 211 520 211V310H0Z"/>
+          <path fill="#8582bd" opacity=".7" d="m0 182 43 26 21-4 47 34-45-24-4 6-20-8 4 8Zm520 29-60 24-18-6-38 16 39-10-4 6 21-3Z"/>
+          <path fill="#414c85" d="M0 210 4 212 8 213 12 215 16 216 20 219 24 221 28 224 32 224 36 226 40 228 44 231 48 231 52 233 56 235 60 236 64 238 68 238 72 236 76 236 79 235 83 237 87 239 91 240 95 241 99 244 103 245 107 246 111 249 115 250 119 252 123 253 127 256 129 257 133 257 137 257 141 257 145 257 149 257 153 257 157 257 161 257 164 257 168 258 172 260 176 263 180 265 184 266 188 269 192 271 196 272 200 274 204 276 205 277 209 278 213 278 217 279 221 280 225 281 229 280 233 282 237 282 241 283 245 284 249 285 253 286 257 286 261 287 265 287 267 287 271 287 275 286 279 283 283 283 287 281 291 280 295 278 299 277 302 276 306 276 310 275 314 274 318 274 322 273 326 272 330 272 334 272 338 271 342 270 346 270 350 269 354 270 356 270 360 268 364 266 368 266 372 264 376 262 380 262 384 261 388 260 392 258 396 256 397 257 401 256 405 255 409 256 413 254 417 254 421 254 425 254 429 252 433 252 437 252 439 250 443 249 447 247 451 245 455 243 456 242 460 242 464 244 468 246 472 244 476 241 480 240 484 238 488 237 492 234 496 233 500 232 504 230 508 228 512 227 516 224 520 223V310H0Z"/>
+          <path fill="#2e3c73" d="M0 232 4 233 8 235 12 234 16 236 20 237 24 237 28 237 32 237 36 240 40 242 44 244 48 245 52 247 56 247 60 251 64 252 68 254 72 256 76 258 80 259 84 261 88 263 90 263 94 263 98 262 102 262 106 262 109 263 113 263 117 266 121 267 125 269 129 270 133 271 137 271 141 273 145 275 149 278 153 278 157 280 161 280 164 282 168 282 172 283 176 283 180 283 184 284 188 285 192 286 196 285 200 287 204 285 208 287 212 287 216 287 220 287 224 290 228 288 232 289 236 290 240 291 244 291 248 292 252 293 256 292 260 293 264 294 268 296 270 295 274 295 278 293 282 292 286 292 290 290 294 291 298 291 302 290 306 289 310 288 314 288 318 286 322 286 326 284 330 284 334 284 338 283 342 282 346 282 348 281 352 279 356 279 360 277 364 277 368 274 372 274 376 271 380 270 384 270 388 269 392 268 396 265 400 265 404 263 408 262 412 261 416 259 420 260 422 257 426 257 430 258 434 259 438 258 442 259 446 259 450 260 454 258 458 256 462 255 466 254 470 252 474 252 478 251 482 250 486 248 490 247 494 245 498 246 502 244 506 242 510 241 514 240 518 239 520 239V310H0Z"/>
+          <path d="M0 291H520V460H0Z" fill="url(#lake)"/>
+          <path d="m0 251 195 39 60 5-82 3 36 3H0Zm520-9-110 32-140 22 128 4-47 6 169-2Z" fill="#233561"/>
+          <g fill="#d1d0fc" opacity=".4">
+            <path d="M309 338h21l-8 1Z"/>
+            <path d="M220 329h42l-8 1Z"/>
+            <path d="M228 334h27l-8 1Z"/>
+            <path d="M152 341h18l-8 1Z"/>
+            <path d="M133 309h64l-8 1Z"/>
+            <path d="M385 318h49l-8 1Z"/>
+            <path d="M352 353h50l-8 1Z"/>
+            <path d="M243 298h12l-8 1Z"/>
+            <path d="M142 372h50l-8 1Z"/>
+            <path d="M149 379h24l-8 1Z"/>
+            <path d="M355 305h37l-8 1Z"/>
+            <path d="M289 325h37l-8 1Z"/>
+            <path d="M126 392h44l-8 1Z"/>
+            <path d="M178 334h64l-8 1Z"/>
+            <path d="M378 330h18l-8 1Z"/>
+            <path d="M261 342h23l-8 1Z"/>
+            <path d="M291 346h36l-8 1Z"/>
+            <path d="M385 344h17l-8 1Z"/>
+            <path d="M224 301h17l-8 1Z"/>
+            <path d="M352 323h40l-8 1Z"/>
+            <path d="M331 312h60l-8 1Z"/>
+            <path d="M187 298h27l-8 1Z"/>
+            <path d="M185 375h28l-8 1Z"/>
+            <path d="M165 381h42l-8 1Z"/>
+            <path d="M374 350h28l-8 1Z"/>
+            <path d="M375 365h30l-8 1Z"/>
+            <path d="M113 319h7l-8 1Z"/>
+            <path d="M378 388h33l-8 1Z"/>
+            <path d="M370 331h31l-8 1Z"/>
+            <path d="M191 325h39l-8 1Z"/>
+            <path d="M131 299h44l-8 1Z"/>
+            <path d="M324 383h21l-8 1Z"/>
+            <path d="M279 313h14l-8 1Z"/>
+            <path d="M142 307h46l-8 1Z"/>
+            <path d="M356 381h18l-8 1Z"/>
+            <path d="M177 345h17l-8 1Z"/>
+            <path d="M332 366h23l-8 1Z"/>
+            <path d="M222 381h54l-8 1Z"/>
+          </g>
+          <g transform="translate(0 0) scale(1 1)">
+            <g fill="#1f315e" transform="translate(0 288) skewY(5)">
+              <use href="#forest" transform="translate(-6 0) scale(1.2)"/>
+              <use href="#forest" transform="translate(105 0) scale(0.7)"/>
+              <use href="#forest" transform="translate(166 0) scale(0.55)"/>
+              <path d="M0-5H221v6L0 34Z"/></g>
+            <g fill="#172950" transform="translate(0 321) skewY(5)">
+              <use href="#forest" transform="translate(-12 0) scale(1.1)"/>
+              <use href="#forest" transform="translate(86 0) scale(0.75)"/>
+              <use href="#forest" transform="translate(147 0) scale(0.4)"/>
+              <path d="M0-5H187v6L0 34Z"/></g>
+            <g fill="#101f40" transform="translate(0 351) skewY(5)">
+              <use href="#forest" transform="translate(-7 0) scale(1.4)"/>
+              <use href="#forest" transform="translate(107 0) scale(0.55)"/>
+              <path d="M0-5H162v6L0 34Z"/></g>
+            <g fill="#0c1935">
+              <use href="#pine" transform="translate(0 284) scale(1.29)"/>
+              <use href="#pine" transform="translate(9 270) scale(1.43)"/>
+              <use href="#pine" transform="translate(18 251) scale(1.62)"/>
+              <use href="#pine" transform="translate(27 234) scale(1.79)"/>
+              <use href="#pine" transform="translate(36 288) scale(1.25)"/>
+              <use href="#pine" transform="translate(45 277) scale(1.36)"/>
+              <use href="#pine" transform="translate(54 266) scale(1.47)"/>
+              <use href="#pine" transform="translate(63 305) scale(1.08)"/>
+              <use href="#pine" transform="translate(72 284) scale(1.29)"/>
+              <use href="#pine" transform="translate(81 335) scale(0.78)"/>
+              <use href="#pine" transform="translate(90 318) scale(0.95)"/>
+              <use href="#pine" transform="translate(99 313) scale(1.0)"/>
+              <use href="#pine" transform="translate(108 310) scale(1.03)"/>
+              <use href="#pine" transform="translate(117 337) scale(0.76)"/>
+              <use href="#pine" transform="translate(126 339) scale(0.74)"/>
+              <use href="#pine" transform="translate(135 348) scale(0.65)"/>
+              <use href="#pine" transform="translate(144 357) scale(0.56)"/>
+              <use href="#pine" transform="translate(153 372) scale(0.41)"/>
+            </g>
+          </g>
+          <g transform="translate(520 0) scale(-1 1)">
+            <g fill="#1f315e" transform="translate(0 282) skewY(6)">
+              <use href="#forest" transform="translate(-6 0) scale(1.2)"/>
+              <use href="#forest" transform="translate(105 0) scale(0.7)"/>
+              <use href="#forest" transform="translate(166 0) scale(0.55)"/>
+              <path d="M0-5H221v6L0 34Z"/></g>
+            <g fill="#172950" transform="translate(0 309) skewY(6)">
+              <use href="#forest" transform="translate(-12 0) scale(1.1)"/>
+              <use href="#forest" transform="translate(86 0) scale(0.75)"/>
+              <use href="#forest" transform="translate(147 0) scale(0.4)"/>
+              <path d="M0-5H187v6L0 34Z"/></g>
+            <g fill="#101f40" transform="translate(0 361) skewY(6)">
+              <use href="#forest" transform="translate(-7 0) scale(1.4)"/>
+              <use href="#forest" transform="translate(107 0) scale(0.55)"/>
+              <path d="M0-5H162v6L0 34Z"/></g>
+            <g fill="#0c1935">
+              <use href="#pine" transform="translate(0 186) scale(2.27)"/>
+              <use href="#pine" transform="translate(9 209) scale(2.04)"/>
+              <use href="#pine" transform="translate(18 231) scale(1.82)"/>
+              <use href="#pine" transform="translate(27 230) scale(1.83)"/>
+              <use href="#pine" transform="translate(36 281) scale(1.32)"/>
+              <use href="#pine" transform="translate(45 301) scale(1.12)"/>
+              <use href="#pine" transform="translate(54 277) scale(1.36)"/>
+              <use href="#pine" transform="translate(63 291) scale(1.22)"/>
+              <use href="#pine" transform="translate(72 285) scale(1.28)"/>
+              <use href="#pine" transform="translate(81 279) scale(1.34)"/>
+              <use href="#pine" transform="translate(90 320) scale(0.93)"/>
+              <use href="#pine" transform="translate(99 328) scale(0.85)"/>
+              <use href="#pine" transform="translate(108 318) scale(0.95)"/>
+              <use href="#pine" transform="translate(117 319) scale(0.94)"/>
+              <use href="#pine" transform="translate(126 343) scale(0.7)"/>
+              <use href="#pine" transform="translate(135 350) scale(0.63)"/>
+              <use href="#pine" transform="translate(144 349) scale(0.64)"/>
+              <use href="#pine" transform="translate(153 359) scale(0.54)"/>
+            </g>
+          </g>
+          <path fill="url(#haze)" d="M0 296h520v164H0Z"/>
+        </svg>
+        <div class="timer-top">
+          <div class="modes" role="group" aria-label="Timer phase">
+            <button data-phase="focus" data-testid="phase-focus" aria-pressed="true">Focus</button>
+            <button data-phase="short" data-testid="phase-short" aria-pressed="false">Short break</button>
+            <button data-phase="long" data-testid="phase-long" aria-pressed="false">Long break</button>
+          </div>
+          <button class="glass icon" id="tune" data-testid="timer-settings" title="Timer settings" aria-label="Timer settings"><svg><use href="#i-tune"/></svg></button>
+        </div>
+        <div class="dial">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="dial-face" r="114" cx="120" cy="120"/>
+            <circle id="ring" pathLength="100" stroke-dasharray="100" r="114" cx="120" cy="120" transform="rotate(-90 120 120)"/>
+          </svg>
+          <div id="readout" role="timer" data-testid="timer-display">25:00</div>
+          <span id="next" data-testid="next-phase"></span>
+        </div>
+        <div class="transport">
+          <button class="glass icon" id="reset" data-testid="timer-reset" aria-label="Reset timer" title="Reset"><svg><use href="#i-reset"/></svg></button>
+          <button id="start" class="primary" data-testid="timer-start"><svg><use href="#i-play"/></svg><span>Start focus</span></button>
+          <button class="glass icon" id="skip" data-testid="timer-skip" aria-label="Skip phase" title="Skip phase"><svg><use href="#i-skip"/></svg></button>
+        </div>
+        <div class="completed"><svg><use href="#i-check"/></svg><span id="completed" data-testid="sessions-today"></span></div>
+      </section>
+      <section class="card mixer" aria-label="Sound mixer" data-testid="mixer">
+        <div class="line">
+          <h1><svg><use href="#i-headphones"/></svg>Sound mixer</h1>
+          <div class="audio-actions">
+            <span id="audioState" role="status" data-testid="audio-status"></span>
+            <button id="unlock" data-testid="start-audio" class="subtle">Start audio</button>
+            <button id="stop" class="subtle" data-testid="stop-all"><svg><use href="#i-stop"/></svg>Stop all</button>
+          </div>
+        </div>
+        <div id="mixes" class="mixes" role="group" aria-label="Mix presets">
+          <button id="saveMix" data-testid="save-mix"><svg><use href="#i-plus"/></svg>Save mix</button>
+        </div>
+        <div id="customMixes" class="mixes"></div>
+        <div id="channels"></div>
+        <div class="sound master">
+          <label for="master"><svg><use href="#i-volume"/></svg>Master volume</label>
+          <input type="range" min="0" max="100" id="master" data-testid="master-volume">
+          <output for="master" id="masterValue"></output>
+        </div>
+      </section>
+    </div>
+
+    <section class="stats" id="insights" data-testid="stats" aria-label="Focus insights">
+      <article class="card goal">
+        <div class="line"><h2><svg><use href="#i-goal"/></svg>Daily goal</h2>
+          <button class="icon" id="editGoal" data-testid="edit-goal" title="Edit daily goal" aria-label="Edit daily goal"><svg><use href="#i-edit"/></svg></button>
+        </div>
+        <div class="line goal-value"><div><strong id="minutes" data-testid="today-minutes"></strong> / <span id="goalText"></span> min</div><b id="percent"></b></div>
+        <progress id="progress" aria-label="Daily focus goal"></progress>
+        <p id="remaining"></p>
+      </article>
+      <article class="card activity">
+        <div class="line"><h2><svg><use href="#i-chart"/></svg>Last 7 days</h2><span class="avg" id="average"></span></div>
+        <svg id="chart" data-testid="weekly-chart" role="img" aria-label="Focus minutes over the last seven days"></svg>
+      </article>
+      <article class="card metrics" aria-label="All-time focus stats">
+        <div><svg><use href="#i-fire"/></svg>Current streak<strong id="current" data-testid="current-streak"></strong></div>
+        <div><svg><use href="#i-trophy"/></svg>Best streak<strong id="best"></strong></div>
+        <div><svg><use href="#i-clock"/></svg>Total focus<strong id="total" data-testid="total-focus"></strong></div>
+      </article>
+    </section>
+
+    <section id="history" class="card history" aria-label="Session history">
+      <div class="line">
+        <h2><svg><use href="#i-history"/></svg>Session history</h2>
+        <div class="tools">
+          <button id="csv" class="secondary" data-testid="export-csv"><svg><use href="#i-download"/></svg>Export CSV</button>
+          <button id="clearLog" class="subtle" data-testid="clear-history">Clear all</button>
+        </div>
+      </div>
+      <table data-testid="sessions">
+        <thead><tr><th>Date</th><th>Phase</th><th>Planned</th><th>Actual</th><th aria-label="Actions"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty"><p>Your first session will appear here.</p><button class="secondary" data-load>Load demo data</button></div>
+      <div id="pages" class="line"><span id="range"></span><div class="tools"><button class="secondary" id="previous">Previous</button><button class="secondary" id="forward">Next</button></div></div>
+    </section>
+    <footer>
+      <span id="storageNote">Saved locally on this device</span>
+      <div class="tools"><button class="subtle" data-load data-testid="load-demo">Load demo data</button><button class="subtle" id="manage">Data &amp; settings</button></div>
+    </footer>
+  </main>
+  <dialog id="options" aria-labelledby="optionsHeading" data-testid="settings-dialog">
+    <div class="line"><h2 id="optionsHeading">Studio settings</h2><button class="icon" aria-label="Close settings" data-close><svg><use href="#i-close"/></svg></button></div>
+    <form id="timerPrefs">
+      <fieldset>
+        <legend>Focus duration</legend>
+        <div class="durations">
+          <button type="button" data-min="25" data-testid="focus-25">25 min</button>
+          <button type="button" data-min="50" data-testid="focus-50">50 min</button>
+          <button type="button" data-min="90" data-testid="focus-90">90 min</button>
+          <input type="number" name="focus" min="1" max="180" aria-label="Custom focus minutes" data-testid="custom-focus" required>
+        </div>
+      </fieldset>
+      <div class="fields">
+        <label>Short break (min)<input type="number" name="short" min="1" max="60" required data-testid="short-duration"></label>
+        <label>Long break (min)<input type="number" name="long" min="1" max="60" required data-testid="long-duration"></label>
+        <label>Sessions per cycle<input type="number" name="cycle" min="1" max="12" required data-testid="cycle-count"></label>
+        <label>Daily goal (min)<input type="number" name="goal" min="1" max="1440" required data-testid="daily-goal"></label>
+      </div>
+      <p>Changing the current duration resets this timer.</p>
+      <button class="primary" data-testid="save-settings">Save settings</button>
+    </form>
+    <section class="data-options">
+      <h3>Data &amp; backup</h3>
+      <div class="fields">
+        <button id="export" class="secondary" data-testid="export-json">Export JSON</button>
+        <button id="import" class="secondary" data-testid="import-json">Import JSON</button>
+        <input type="file" id="file" data-testid="import-file" accept=".json,application/json" hidden>
+        <button data-load class="secondary">Load demo data</button>
+        <button id="wipe" class="secondary danger" data-testid="clear-data">Clear all data</button>
+      </div>
+      <p id="fileError" role="alert"></p>
+    </section>
+  </dialog>
+  <dialog id="presetDialog" aria-labelledby="presetHeading">
+    <div class="line"><h2 id="presetHeading">Save this mix</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <form id="presetForm">
+      <label>Mix name<input id="mixName" data-testid="mix-name" type="text" required maxlength="28" autocomplete="off"></label>
+      <p id="mixHint" role="status"></p>
+      <button id="saveName" class="primary" data-testid="confirm-save">Save mix</button>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <form method="dialog" class="tools"><button value="cancel" class="secondary" autofocus>Cancel</button><button value="yes" class="primary" data-testid="confirm">Confirm</button></form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

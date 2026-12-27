@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Test regular expressions, inspect captures and transform text locally with Glyph.">
+  <title>Glyph — Regex workbench</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="panels" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18m-7 0v11"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4z"/></symbol>
+    <symbol id="addmark" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h5m5 9v9l-6-4zM18 2v7m-3.5-3.5h7"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a8.7 8.7 0 1 1 1.7 8M12 7v5l3 2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.6 8.6 0 1 1 1.8 7.8"/></symbol>
+    <symbol id="regex" viewBox="0 0 24 24"><path d="M15 3v12M9.8 6l10.4 6m0-6L9.8 12" stroke-width="2.2"/><circle cx="5.5" cy="17.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.9c0-1.3 1-1.9 2.1-1.2l12 7.1c1 .6 1 1.8 0 2.4l-12 7.1C7 21 6 20.4 6 19.1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="enter" viewBox="0 0 24 24"><path d="M20 5v10H4m5-5-5 5 5 5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2.8H6A2 2 0 0 0 4 5v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0V9h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6m-6-6h11a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9.5a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/></symbol>
+    <symbol id="wand" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L6 21zM12 9l3 3M7 3v4M5 5h4m10 8v6m-3-3h6M19 2v3m-1.5-1.5h3"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" stroke-width="2"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17m-4-4 4 4-4 4m5 4H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap bar">
+      <h1 aria-label="Glyph regex workbench">
+        <svg class="brand" viewBox="0 0 36 37" fill="none" aria-hidden="true">
+          <defs><linearGradient id="violet" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c3aaff"/><stop offset="1" stop-color="#7954ff"/></linearGradient></defs>
+          <path fill="url(#violet)" d="M17 1a2 2 0 0 1 2 0l12.6 7-6.5 3.7-7.1-3.5-10 5.6V24l10 5.6 9.8-5.6v-2.9l-9.8 5.4-6.2-3.5 22.4-12.2v15.8a2 2 0 0 1-1 1.7l-14.2 8a2 2 0 0 1-2 0l-14.2-8a2 2 0 0 1-1-1.7V10.8a2 2 0 0 1 1-1.7z"/>
+        </svg>Glyph
+      </h1>
+      <nav aria-label="Workspace">
+        <button class="current" id="workbench" aria-current="page"><svg><use href="#panels"/></svg>Workbench</button>
+        <button id="templates" data-testid="templates"><svg><use href="#layers"/></svg>Templates</button>
+        <button id="saved" data-testid="saved"><svg><use href="#bookmark"/></svg>Saved</button>
+        <button id="historyBtn" data-testid="history"><svg><use href="#history"/></svg>History</button>
+      </nav>
+      <div class="local" title="All processing stays on this device"><i></i>Runs locally</div>
+      <div class="themes" role="group" aria-label="Theme">
+        <button aria-label="Light theme" data-mode="light" title="Light theme" data-testid="theme-light" aria-pressed="false"><svg><use href="#sun"/></svg></button>
+        <button aria-label="Dark theme" data-mode="dark" title="Dark theme" data-testid="theme-dark" aria-pressed="true"><svg><use href="#moon"/></svg></button>
+        <button aria-label="System theme" data-mode="system" title="System theme" data-testid="theme-system" aria-pressed="false"><svg><use href="#screen"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="expression" aria-labelledby="patternTitle">
+      <div class="row pattern-head">
+        <h2 id="patternTitle"><svg><use href="#regex"/></svg><label for="pattern">Regular expression</label></h2>
+        <div class="actions">
+          <button id="save" data-testid="save-pattern"><svg><use href="#addmark"/></svg>Save pattern</button>
+          <span class="sep"></span>
+          <button id="resetBtn" data-testid="reset" title="Restore the sample workspace"><svg><use href="#reset"/></svg>Reset</button>
+        </div>
+      </div>
+      <div class="pattern-bar">
+        <div class="pattern-shell">
+          <div class="entry">
+            <span class="slash">/</span>
+            <div class="syntax">
+              <pre aria-hidden="true" id="patternLayer"></pre>
+              <input id="pattern" data-testid="pattern" placeholder="Enter a regular expression" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="notice" aria-invalid="false">
+            </div>
+            <span class="slash">/</span>
+          </div>
+          <div class="flags" role="group" aria-label="Expression flags">
+            <label title="Global replacement"><input type="checkbox" value="g" data-testid="flag-g" aria-label="Global" checked><span>g</span></label>
+            <label title="Ignore case"><input type="checkbox" value="i" data-testid="flag-i" aria-label="Ignore case" checked><span>i</span></label>
+            <label title="Multiline anchors"><input type="checkbox" value="m" data-testid="flag-m" aria-label="Multiline"><span>m</span></label>
+            <label title="Dot matches newlines"><input type="checkbox" value="s" data-testid="flag-s" aria-label="Dot all"><span>s</span></label>
+            <label title="Unicode"><input type="checkbox" value="u" data-testid="flag-u" aria-label="Unicode"><span>u</span></label>
+          </div>
+        </div>
+        <button class="primary" id="run" data-testid="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Run (Ctrl or Cmd + Enter)"><svg><use href="#play"/></svg>Run <kbd><span id="modifier">Ctrl</span><svg><use href="#enter"/></svg></kbd></button>
+      </div>
+      <p id="notice" data-testid="pattern-error" role="alert" hidden></p>
+    </section>
+
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="inputTitle">
+        <div class="panel-head row">
+          <h2 id="inputTitle"><svg><use href="#file"/></svg><label for="editor">Input text</label></h2>
+          <div class="actions">
+            <button class="icon" id="undoBtn" data-testid="undo" title="Undo last transform" aria-label="Undo last transform" disabled><svg><use href="#undo"/></svg></button>
+            <button class="icon" id="copyInput" title="Copy input text" aria-label="Copy input text"><svg><use href="#copy"/></svg></button>
+            <button class="icon" id="clearBtn" data-testid="clear" title="Clear input text" aria-label="Clear input text"><svg><use href="#trash"/></svg></button>
+            <span class="sep"></span>
+            <button class="secondary" id="textTools" data-testid="text-tools"><svg><use href="#wand"/></svg>Text tools<svg class="small"><use href="#down"/></svg></button>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <div class="surface">
+            <pre id="layer" data-testid="match-layer" aria-hidden="true"></pre>
+            <textarea id="editor" data-testid="editor" spellcheck="false" wrap="off" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Paste or type text to start matching…"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results" aria-label="Results" data-testid="results">
+        <div class="tabs panel-head">
+          <button id="matchesTab" data-testid="matches-tab" aria-controls="matchPanel" aria-pressed="true"><svg><use href="#list"/></svg>Matches <span id="badge" data-testid="match-count" aria-live="polite">0</span></button>
+          <button id="replaceTab" data-testid="replace-tab" aria-controls="replacePanel" aria-pressed="false"><svg><use href="#swap"/></svg>Replace</button>
+          <button class="icon" id="expandBtn" aria-label="Expand results" title="Expand results" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div id="matchPanel">
+          <div class="match-grid columns"><span>#</span><span>Match</span><span>Range</span><span>Groups</span></div>
+          <div id="matchList" role="listbox" aria-label="Matches" data-testid="match-list"></div>
+          <p id="empty" class="empty" hidden></p>
+        </div>
+        <div id="replacePanel" hidden>
+          <div class="replace-input">
+            <input id="replacement" data-testid="replacement" spellcheck="false" aria-label="Replacement" autocomplete="off" placeholder="Leave empty to remove matches">
+            <button id="syntaxBtn" title="Replacement syntax" aria-label="Replacement syntax">$1</button>
+          </div>
+          <div class="row preview-head"><span id="replaceCount"></span><button id="fullBtn" aria-pressed="false">Show full text</button></div>
+          <pre id="preview" data-testid="replace-preview" tabindex="0" aria-label="Replacement preview"></pre>
+          <div class="replace-actions">
+            <button id="apply" data-testid="replace-apply" class="primary">Replace in editor</button>
+            <button id="copyResult" data-testid="copy-result" class="secondary" title="Copy result"><svg><use href="#copy"/></svg><span>Copy result</span></button>
+            <button id="download" data-testid="download" class="secondary" title="Download .txt"><svg><use href="#downloadIcon"/></svg><span>Download .txt</span></button>
+          </div>
+        </div>
+        <section class="captures" id="inspector" data-testid="inspector" aria-label="Selected match">
+          <div class="row">
+            <h2><svg><use href="#braces"/></svg>Capture groups</h2>
+            <div class="pager">
+              <button class="icon" id="previous" aria-label="Previous match"><svg><use href="#prev"/></svg></button>
+              <span id="position"></span>
+              <button class="icon" id="following" aria-label="Next match"><svg><use href="#next"/></svg></button>
+            </div>
+          </div>
+          <pre id="context" data-testid="match-context" aria-label="Match in context"></pre>
+          <div class="group-scroll">
+            <table aria-label="Capture groups"><thead><tr><th>Group</th><th>Value</th><th>Range</th></tr></thead>
+            <tbody id="groupRows" data-testid="capture-groups"></tbody></table>
+          </div>
+          <p id="noGroups" hidden></p>
+        </section>
+      </section>
+    </div>
+    <footer class="stats card" aria-label="Text statistics" data-testid="stats">
+      <dl>
+        <div><dt>Characters</dt><dd id="characters"></dd></div>
+        <div><dt>Words</dt><dd id="words"></dd></div>
+        <div><dt>Lines</dt><dd id="lines"></dd></div>
+        <div><dt>Matches</dt><dd id="matches"></dd></div>
+        <div><dt>Distinct</dt><dd id="distinct"></dd></div>
+        <div><dt>Replacements</dt><dd id="replacements"></dd></div>
+      </dl>
+      <div class="density">Match density<svg id="density" viewBox="0 0 191 28" preserveAspectRatio="none" aria-label="Match positions across the input" role="img"></svg></div>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="row modal-head"><h2 id="dialogTitle"></h2><button class="icon" id="closeBtn" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

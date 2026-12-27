@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Prism — Palette &amp; Contrast Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="panels" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M10 9v11"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></symbol>
+    <symbol id="dropper" viewBox="0 0 24 24"><path d="m10 7 7 7m-1.5-1.5L6 22H2v-4l9.5-9.5m1.5 1L18.5 4a2 2 0 0 1 3 3L16 12.5"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q6 4.5 12 4.5T22 12Q18 19.5 12 19.5T2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="swap-icon" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-9m-7 0h7v7"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-13 0 1-3h6l1 3M5 6l1 15h12l1-15m-8 4v7m4-7v7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a href="#palette" class="brand" aria-label="Prism home">
+        <svg width="38" height="36" aria-hidden="true" viewBox="0 0 38 36">
+          <defs>
+            <linearGradient id="prism" x2=".3" y2="1"><stop stop-color="#b792ff"/><stop offset="1" stop-color="#5732ed"/></linearGradient>
+            <linearGradient id="facet" x2="1" y2="1"><stop stop-color="#9d71ff"/><stop offset="1" stop-color="#3f35ed"/></linearGradient>
+          </defs>
+          <path d="M16.3 3.8q2.7-4.6 5.4 0L37 30q1.8 3.4-2.8 3.4H3.8Q-.8 33.4 1 30Z" fill="url(#prism)"/>
+          <path d="M18.9 1.55q1.6 0 2.8 2.25L37 30q1.8 3.4-2.8 3.4L19 23Z" fill="url(#facet)"/>
+          <path d="m19 17 15.2 16.4H3.8Z" fill="#3723b8"/><path d="m19 17 15.2 16.4H22.5Z" fill="#6854ff"/>
+          <path d="m19 17 3.5 16.4H3.8Z" fill="#4831dc"/><path d="m19 17-7.9 16.4H3.8Z" fill="#ad7bff"/>
+        </svg>
+        Prism
+      </a>
+      <nav aria-label="Studio sections">
+        <a href="#palette" aria-current="location"><svg><use href="#grid"/></svg>Palette</a>
+        <a href="#contrast"><svg><use href="#split"/></svg>Contrast</a>
+        <a href="#previews"><svg><use href="#panels"/></svg>Previews</a>
+        <a href="#export"><svg><use href="#code"/></svg>Export</a>
+      </nav>
+      <div class="tools">
+        <div class="segment themes" role="group" aria-label="Studio theme" data-testid="theme-toggle">
+          <button data-theme-choice="light" data-testid="theme-light" title="Light theme" aria-label="Light theme"><svg><use href="#sun"/></svg></button>
+          <button data-theme-choice="dark" data-testid="theme-dark" title="Dark theme" aria-label="Dark theme"><svg><use href="#moon"/></svg></button>
+          <button data-theme-choice="system" data-testid="theme-system" title="Use system theme" aria-label="Use system theme"><svg><use href="#monitor"/></svg></button>
+        </div>
+        <button id="history-btn" data-testid="recent-palettes" class="outline square" title="Recent palettes" aria-label="Recent palettes" aria-haspopup="dialog"><svg><use href="#history"/></svg></button>
+        <button class="solid" id="save" data-testid="save-palette"><svg><use href="#bookmark"/></svg><span>Save<span class="wide"> palette</span></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="palette">
+    <h1 class="sr">Prism palette and contrast studio</h1>
+    <section class="panel controls" aria-label="Palette settings">
+      <div class="seed-field">
+        <label for="seed">Seed color</label>
+        <div class="field">
+          <label class="well" id="seed-well"><input id="seed-picker" data-testid="seed-picker" type="color" aria-label="Pick seed color"></label>
+          <input id="seed" data-testid="seed-input" type="text" spellcheck="false" aria-describedby="hex-note" autocomplete="off">
+          <label class="pipette" for="seed-picker" title="Open color picker"><svg><use href="#dropper"/></svg></label>
+        </div>
+        <span class="sr" id="hex-note">Enter #RGB or #RRGGBB</span>
+      </div>
+      <div class="preset-field"><span class="label">Presets</span><div id="presets" data-testid="presets"></div></div>
+      <div class="divider"></div>
+      <div class="tuning">
+        <label for="hue">Hue rotation<output id="hue-value" for="hue"></output></label>
+        <input id="hue" data-testid="hue-slider" type="range" min="-30" max="30" value="0">
+      </div>
+      <div class="tuning">
+        <label for="chroma">Chroma<output id="chroma-value" for="chroma"></output></label>
+        <input id="chroma" data-testid="chroma-slider" type="range" min="50" max="150" value="100">
+      </div>
+      <div class="tuning">
+        <label for="spread">Contrast<output id="spread-value" for="spread"></output></label>
+        <input id="spread" data-testid="spread-slider" type="range" min="50" max="150" value="100">
+      </div>
+      <button id="reset" class="square outline" data-testid="reset" title="Reset fine-tuning" aria-label="Reset fine-tuning"><svg><use href="#reset-icon"/></svg></button>
+    </section>
+
+    <section class="panel scales" aria-labelledby="scales-title" data-testid="scales">
+      <div class="section-head">
+        <div class="title"><h2 id="scales-title">Color scales</h2><span class="tag">OKLCH</span></div>
+        <div class="vision-group">
+          <svg aria-hidden="true"><use href="#eye"/></svg>
+          <div id="vision" class="segment" role="group" aria-label="Color vision preview" data-testid="vision">
+            <button data-vision="normal" data-testid="vision-normal">Normal</button>
+            <button data-vision="protanopia" data-testid="vision-protanopia">Protanopia</button>
+            <button data-vision="deuteranopia" data-testid="vision-deuteranopia">Deuteranopia</button>
+            <button data-vision="tritanopia" data-testid="vision-tritanopia">Tritanopia</button>
+          </div>
+        </div>
+      </div>
+      <div class="scale-grid" id="main-scales"></div>
+      <div class="scale-grid" id="semantic-scales" hidden></div>
+      <div class="scale-footer">
+        <button id="semantic-toggle" aria-controls="semantic-scales" aria-expanded="false" data-testid="semantic-toggle">
+          <svg><use href="#chevron"/></svg>Semantic colors<span id="semantic-dots"></span>
+        </button>
+        <span id="copy-hint"><svg><use href="#copy"/></svg>Click a swatch to copy</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section id="contrast" class="panel" aria-labelledby="contrast-title" data-testid="contrast-checker">
+        <div class="section-head">
+          <div class="title"><h2 id="contrast-title">Contrast checker</h2><span class="tag">WCAG 2.2</span></div>
+          <button class="square quiet" id="checker-reset" aria-label="Use primary 500 on white" title="Use primary 500 on white"><svg><use href="#reset-icon"/></svg></button>
+        </div>
+        <div class="pair">
+          <div><label for="fg">Foreground</label>
+            <div class="field">
+              <label class="well" id="fg-well"><input type="color" id="fg-picker" data-testid="fg-picker" aria-label="Pick foreground color"></label>
+              <input type="text" spellcheck="false" id="fg" data-testid="foreground" autocomplete="off" aria-describedby="hex-note">
+              <button class="quiet" id="fg-open" aria-label="Choose foreground swatch" aria-haspopup="dialog"><svg><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <button id="swap" data-testid="swap" class="square quiet" title="Swap colors" aria-label="Swap colors"><svg><use href="#swap-icon"/></svg></button>
+          <div><label for="bg">Background</label>
+            <div class="field">
+              <label class="well" id="bg-well"><input type="color" id="bg-picker" data-testid="bg-picker" aria-label="Pick background color"></label>
+              <input type="text" spellcheck="false" id="bg" data-testid="background" autocomplete="off" aria-describedby="hex-note">
+              <button class="quiet" id="bg-open" aria-label="Choose background swatch" aria-haspopup="dialog"><svg><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="results" aria-live="polite">
+          <div id="ratio" data-testid="contrast-ratio"></div>
+          <div id="grades" data-testid="contrast-grades"></div>
+        </div>
+        <div id="sample" data-testid="contrast-sample">
+          <h3>Design for everyone</h3>
+          <p>Clear contrast makes every word easier to read.</p>
+          <div class="sample-form"><input aria-label="Sample input" value="Project name"><button id="sample-action">Copy pair</button><span>New</span></div>
+        </div>
+      </section>
+
+      <section id="previews" class="panel" aria-labelledby="preview-title">
+        <div class="section-head">
+          <h2 id="preview-title">Interface previews</h2>
+          <button id="expand-btn" class="quiet" aria-label="Expand previews" title="Expand previews" aria-haspopup="dialog"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div id="preview-grid" class="preview-grid" data-testid="previews">
+          <article id="light-preview" data-testid="light-preview"></article>
+          <article id="dark-preview" data-testid="dark-preview"></article>
+        </div>
+      </section>
+    </div>
+    <section class="panel matrix" aria-labelledby="matrix-title">
+      <div class="section-head"><h2 id="matrix-title">Primary contrast matrix</h2><span>Normal text · AA ≥ 4.5</span></div>
+      <div id="matrix" data-testid="contrast-matrix"></div>
+    </section>
+
+    <section class="panel export" id="export">
+      <div class="section-head">
+        <div class="title"><h2>Export palette</h2>
+          <div class="segment" id="format" role="group" aria-label="Export format">
+            <button data-format="css" data-testid="export-css">CSS</button>
+            <button data-format="json" data-testid="export-json">JSON</button>
+          </div>
+        </div>
+        <div class="buttons">
+          <button class="outline" id="copy-code" data-testid="copy-export"><svg><use href="#copy"/></svg>Copy</button>
+          <button class="solid" id="download-code" data-testid="download-export"><svg><use href="#download"/></svg>Download</button>
+        </div>
+      </div>
+      <pre id="code-panel" tabindex="0" data-testid="export-code" aria-label="Export content"></pre>
+    </section>
+    <footer>Prism <span>Palette &amp; Contrast Studio</span><a href="#palette">Back to top ↑</a></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="section-head"><h2 id="modal-title"></h2><button id="dismiss" class="square quiet" aria-label="Close dialog"><svg><use href="#close"/></svg></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status" data-testid="toast"></div>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="light" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kawaaoki Portfolio Showcase</title>
+  <meta name="description" content="Explore 12 interactive products by Jace Reid · Kawaaoki. Open local demos, compare customization options and choose a build for your brief.">
+  <script>
+    (() => {
+      const override = new URLSearchParams(location.search).get('theme');
+      let saved;
+      try { saved = localStorage.getItem('kawaaoki-theme'); } catch {}
+      document.documentElement.dataset.theme = [override, saved].find(t => t === 'dark' || t === 'light') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23c94225'/%3E%3Cpath d='M5 25c0 8 10 8 10 0V10H9m12 21V10h6a6 6 0 0 1 0 12h-6m5 0 8 9' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="bloom" viewBox="-50 -50 100 100">
+        <g id="petals">
+          <path id="leaf" d="M0-8C-6.6-22-7.5-39 0-41C7.5-39 6.6-22 0-8Z"/>
+          <use href="#leaf" transform="rotate(30)"/><use href="#leaf" transform="rotate(60)"/>
+        </g>
+        <use href="#petals" transform="rotate(90)"/><use href="#petals" transform="rotate(180)"/>
+        <use href="#petals" transform="rotate(270)"/><circle r="5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="identity" href="#top" aria-label="JR / Kawaaoki home">
+        <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="4" fill="#c84226"/>
+          <path d="M5 25c0 8 10 8 10 0V10H9m12 21V10h6a6 6 0 0 1 0 12h-6m5 0 8 9" stroke="#fffbef" stroke-width="3.1" fill="none"/>
+        </svg>
+        <span>/</span> Kawaaoki
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="utilities">
+        <a class="availability" href="#contact">Available for work</a>
+        <button class="circle" id="theme" aria-label="Switch to dark theme">
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow"><span></span>Product catalogue <b>/</b> 2026</p>
+        <h1 id="headline">Small tools,<br>finished <em>properly.</em></h1>
+        <p class="lead">I’m <strong>Jace Reid</strong> · Kawaaoki. Explore <span data-total></span> interactive, zero-dependency products with one-click live previews. I’ll customize yours for <strong>$15, $40 or $90.</strong></p>
+        <div class="actions">
+          <a class="button primary" href="#work">Browse the <span data-total></span> builds <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pricing-link" href="#services">Services &amp; pricing <svg class="icon diagonal" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <ul class="proof" aria-label="Catalogue at a glance">
+          <li><b data-total></b> products</li><li title="Recorded automated checks across the original builds"><b id="checks"></b> checks</li><li><b id="groups"></b> categories</li><li><b>Zero</b> build tools</li>
+        </ul>
+      </div>
+      <figure class="plate" aria-label="Kawaaoki Studio catalogue, volume one">
+        <div class="book">
+          <div class="paper-edge"></div><div class="ribbon"></div>
+          <div class="jacket">
+            <div class="book-head"><span>Kawaaoki Studio</span><small>Vol. 01 / 2026</small></div>
+            <div class="edition">
+              <span data-total></span>
+              <svg viewBox="0 0 108 108" class="seal" aria-hidden="true">
+                <circle cx="54" cy="54" r="53" fill="currentColor"/>
+                <g fill="none" stroke="#fff3d9" stroke-width=".85"><circle cx="54" cy="54" r="49.5"/><circle cx="54" cy="54" r="32"/></g>
+                <path id="arc-top" d="M17 54a37 37 0 0 1 74 0" fill="none"/>
+                <path id="arc-base" d="M10 54a44 44 0 0 0 88 0" fill="none"/>
+                <g fill="#fff3d9">
+                  <text><textPath href="#arc-top" startOffset="50%" text-anchor="middle">KAWAAOKI</textPath></text>
+                  <text><textPath href="#arc-base" startOffset="50%" text-anchor="middle">STUDIO</textPath></text>
+                  <circle cx="13.5" cy="54" r="1.9"/><circle cx="94.5" cy="54" r="1.9"/>
+                  <use href="#bloom" x="20" y="20" width="68" height="68"/>
+                </g>
+              </svg>
+            </div>
+            <div class="contact-sheet">
+              <img src="assets/covers/prism.png" width="1280" height="769" alt="Prism color palette">
+              <img src="assets/covers/drift.png" width="1280" height="769" alt="Drift night landscape and timer">
+              <img src="assets/covers/cardmint.png" width="1280" height="769" alt="Cardmint QR design studio">
+              <img src="assets/covers/rillway.png" width="1280" height="769" alt="Rillway mountain landscape">
+            </div>
+            <div class="book-foot"><small>Jace Reid</small><i></i></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+    <section class="wrap collection" id="work" aria-labelledby="collection-title">
+      <div class="work-heading">
+        <h2 id="collection-title">The collection<sup data-total></sup></h2>
+        <div class="tools">
+          <label class="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" id="search" aria-label="Search projects" placeholder="Search projects" aria-keyshortcuts="/" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <label class="sort">
+            <select id="sort" aria-label="Sort projects">
+              <option value="featured">Featured</option>
+              <option value="tests">Most tested</option>
+              <option value="alpha">A–Z</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+          </label>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div id="filters" role="group" aria-label="Category"></div>
+        <div class="results"><span id="count" role="status" aria-live="polite"></span><button id="clear" hidden>Clear</button></div>
+      </div>
+      <div id="projects" class="project-grid">
+        <article class="project" data-project="prism"></article>
+        <article class="project" data-project="tidemark"></article>
+        <article class="project" data-project="cairn"></article>
+        <article class="project" data-project="cadence"></article>
+        <article class="project" data-project="invoice"></article>
+        <article class="project" data-project="trellis"></article>
+        <article class="project" data-project="markdown"></article>
+        <article class="project" data-project="drift"></article>
+        <article class="project" data-project="cardmint"></article>
+        <article class="project" data-project="glyph"></article>
+        <article class="project" data-project="folio"></article>
+        <article class="project" data-project="rillway"></article>
+      </div>
+      <div class="empty" hidden>
+        <h3>No matching builds</h3>
+        <p>Try a different term or show the full collection.</p>
+        <button class="button primary" id="reset">Clear filters</button>
+      </div>
+    </section>
+    <section id="services" class="ink-band block" aria-labelledby="services-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span>Services &amp; pricing</p>
+        <h2 id="services-title">Make it <em>yours.</em></h2>
+        <div class="tier-grid" id="offers"></div>
+        <p class="note">All 12 demos are fictional sample products. Test totals come from each original build’s recorded checks. I customize each build around your content and the scope we agree on.</p>
+      </div>
+    </section>
+    <section id="process" class="block wrap" aria-labelledby="process-title">
+      <p class="eyebrow"><span></span>Process</p>
+      <h2 id="process-title">From brief to <em>launch.</em></h2>
+      <ol id="steps"></ol>
+    </section>
+    <section id="faq" class="block wrap" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow"><span></span>FAQ</p>
+        <h2 id="faq-title">Questions?</h2>
+        <p>Have a particular build in mind? <a href="#contact" class="text-link">Send me your brief.</a></p>
+      </div>
+      <div id="questions"></div>
+    </section>
+  </main>
+  <footer id="contact" class="wrap">
+    <p class="eyebrow"><span></span>Get in touch</p>
+    <h2>A small tool, finished <em>properly.</em></h2>
+    <a class="contact-link" href="https://kawaaoki.cv" target="_blank" rel="noopener">kawaaoki.cv <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <div class="colophon">
+      <span>© 2026 Jace Reid · Kawaaoki</span><span>Static site · no trackers · no external assets</span>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <template id="project-card">
+    <button class="cover" aria-label="View project details"><img width="1280" height="769" alt="Project cover"></button>
+    <div class="project-meta"><span class="number"></span><span class="category"></span></div>
+    <h3><button class="name">View project</button></h3>
+    <p class="tagline"></p>
+    <ul class="tags"></ul>
+    <div class="facts"><span class="price"></span><span class="tested"></span></div>
+    <div class="card-actions">
+      <button class="details">View details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <a class="live" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+  </template>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <div class="project-meta"><span class="number"></span><span class="category"></span></div>
+      <button class="circle" id="close" aria-label="Close details" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="spread">
+      <section class="gallery" aria-label="Project gallery">
+        <button id="zoom" aria-label="Enlarge image" aria-expanded="false">
+          <img id="frame" src="assets/covers/prism.png" alt="Prism color palette">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg>
+        </button>
+        <div class="gallery-bar">
+          <div aria-live="polite"><span id="position"></span><span id="caption"></span></div>
+          <button class="circle" id="previous" aria-label="Previous image"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle" id="next" aria-label="Next image"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div id="thumbs" role="group" aria-label="Choose image"></div>
+        <p class="package"><span id="live-type"></span><span id="folder"></span></p>
+      </section>
+      <div class="story">
+        <div class="story-copy">
+          <h2 id="detail-title"></h2>
+          <p class="tagline"></p>
+          <div id="description"></div>
+          <h3>Why it stands out</h3>
+          <ul id="highlights" class="checklist"></ul>
+          <ul class="tags"></ul>
+          <span class="tested"></span>
+          <h3>Compare packages</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Package comparison">
+            <table aria-label="Customization tiers"><thead></thead><tbody></tbody></table>
+          </div>
+          <a class="text-link" href="demos/markdown/report.html" target="_blank" rel="noopener" id="report" hidden>Open sample report ↗</a>
+        </div>
+        <div class="dialog-actions">
+          <a class="button primary live" target="_blank" rel="noopener">Open Live Demo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <button id="copy" class="button secondary">Copy Fiverr Summary</button>
+          <div id="status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
