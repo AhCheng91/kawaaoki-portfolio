@@ -212,7 +212,7 @@
       const hint = 'Aa ' + textRatio(ratio) + ':1';
       swatch.setAttribute('aria-label', (chooser ? 'Select ' : 'Copy ') + role + ' ' + step + ', ' + hex + ', text contrast ' + hint);
       swatch.dataset.hint = hint;
-      swatch.replaceChildren(demoNodes('<b>' + step + '</b><span>' + hex + '</span>' + (pin ? svg('check') : '')));
+      swatch.innerHTML = '<b>' + step + '</b><span>' + hex + '</span>' + (pin ? svg('check') : '');
       if (chooser) {
         swatch.onclick = () => {
           picks[chooser] = [role, step];
@@ -229,8 +229,8 @@
     mark('#vision', 'vision', vision);
     $('main-scales').replaceChildren(...L.roles.slice(0, 3).map(role => scaleRow(role)));
     $('semantic-scales').replaceChildren(...L.roles.slice(3).map(role => scaleRow(role)));
-    $('semantic-dots').replaceChildren(demoNodes(L.roles.slice(3).map(role => '<i style="background:' + seen(palette[role][500]) + '"></i>').join('')));
-    $('copy-hint').replaceChildren(demoNodes(svg('copy') + (vision === 'normal' ? 'Click a swatch to copy' : 'Copies original hex')));
+    $('semantic-dots').innerHTML = L.roles.slice(3).map(role => '<i style="background:' + seen(palette[role][500]) + '"></i>').join('');
+    $('copy-hint').innerHTML = svg('copy') + (vision === 'normal' ? 'Click a swatch to copy' : 'Copies original hex');
   }
 
   $('semantic-toggle').onclick = e => {
@@ -277,9 +277,9 @@
     syncField('bg', bg);
     const ratio = L.contrastRatio(fg, bg);
     const grades = L.grades(ratio);
-    $('ratio').replaceChildren(demoNodes(textRatio(ratio) + '<span>:1</span>'));
-    $('grades').replaceChildren(demoNodes(['Normal', 'Large', 'UI'].map((label, i) =>
-      '<div>' + badge(Object.values(grades)[i]) + '<small>' + label + '</small></div>').join('')));
+    $('ratio').innerHTML = textRatio(ratio) + '<span>:1</span>';
+    $('grades').innerHTML = ['Normal', 'Large', 'UI'].map((label, i) =>
+      '<div>' + badge(Object.values(grades)[i]) + '<small>' + label + '</small></div>').join('');
     $('sample').style.color = fg;
     $('sample').style.backgroundColor = bg;
   }
@@ -287,13 +287,13 @@
   function renderMatrix() {
     const {rows, pairs} = L.contrastMatrix(palette.primary);
     const cell = c => '<td>' + textRatio(c.ratio) + badge(c.grade) + '</td>';
-    $('matrix').replaceChildren(demoNodes('<div class="table-scroll" tabindex="0" role="region" aria-label="Primary scale against white and near-black"><table><thead><tr><th>Text step</th>' +
+    $('matrix').innerHTML = '<div class="table-scroll" tabindex="0" role="region" aria-label="Primary scale against white and near-black"><table><thead><tr><th>Text step</th>' +
       rows.map(r => '<th><i style="background:' + palette.primary[r.step] + '"></i>' + r.step + '</th>').join('') +
       '</tr></thead><tbody><tr><th>On white</th>' + rows.map(r => cell(r.white)).join('') +
       '</tr><tr><th>On near-black</th>' + rows.map(r => cell(r.dark)).join('') + '</tr></tbody></table></div>' +
       '<div class="matrix-pairs">' + pairs.map(c =>
         '<div><b style="color:' + c.fg + ';background:' + c.bg + '">Aa</b><span>' + c.text + ' on ' + c.surface +
-        '</span>' + textRatio(c.ratio) + badge(c.grade) + '</div>').join('') + '</div>'));
+        '</span>' + textRatio(c.ratio) + badge(c.grade) + '</div>').join('') + '</div>';
   }
 
   const revenue = [12200, 13800, 13400, 15900, 17600, 16600, 18700, 21300, 19600, 20200, 21880, 24680];
@@ -314,12 +314,12 @@
 
   function makePreview(mode) {
     const card = $(mode + '-preview');
-    card.replaceChildren(demoNodes('<div class="preview-head"><h3>' + svg(mode === 'dark' ? 'moon' : 'sun') + cap(mode) + ' preview</h3>' +
+    card.innerHTML = '<div class="preview-head"><h3>' + svg(mode === 'dark' ? 'moon' : 'sun') + cap(mode) + ' preview</h3>' +
       '<span class="status success">Active</span></div><div class="stats"><div><span>Monthly revenue</span><strong>$24,680</strong>' +
       '<small>' + svg('trend') + '12.8%</small></div>' + chart(mode) + '</div>' +
       '<div class="report"><input aria-label="' + cap(mode) + ' preview report name" value="Revenue report" maxlength="48">' +
       '<div class="preview-actions"><button aria-expanded="false">Details</button><button>' + svg('download') + 'Export CSV</button></div>' +
-      '<div class="detail" hidden><span class="status warning">3 pending</span><span class="status danger">1 overdue</span><span>12 months</span></div></div>'));
+      '<div class="detail" hidden><span class="status warning">3 pending</span><span class="status danger">1 overdue</span><span>12 months</span></div></div>';
     const [details, save] = card.querySelectorAll('button');
     const detail = card.querySelector('.detail');
     details.onclick = () => {
@@ -377,17 +377,17 @@
   function showRecent() {
     openDialog('Recent palettes', 'recent');
     if (!recent.length) {
-      body.replaceChildren(demoNodes('<p>Choose Save palette to keep up to eight palettes here, including their fine-tuning settings.</p>'));
+      body.innerHTML = '<p>Choose Save palette to keep up to eight palettes here, including their fine-tuning settings.</p>';
     }
     recent.forEach((item, i) => {
       const row = document.createElement('div');
       row.className = 'recent-row';
       const swatches = L.generatePalette(item).primary;
-      row.replaceChildren(demoNodes('<button class="reload" data-testid="apply-recent-' + i + '"><span class="mini-strip">' +
+      row.innerHTML = '<button class="reload" data-testid="apply-recent-' + i + '"><span class="mini-strip">' +
         [100, 300, 500, 700, 900].map(s => '<i style="background:' + swatches[s] + '"></i>').join('') +
         '</span><span>' + item.seed + '<small>Hue ' + item.hue + '° · Chroma ' + item.chroma +
         '% · Contrast ' + item.spread + '%</small></span></button><button class="quiet square" data-testid="delete-recent-' + i +
-        '" aria-label="Delete ' + item.seed + '">' + svg('trash') + '</button>'));
+        '" aria-label="Delete ' + item.seed + '">' + svg('trash') + '</button>';
       const [apply, remove] = row.children;
       apply.onclick = () => {
         edit(item);
@@ -421,46 +421,3 @@
   makePreview('dark');
   render();
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

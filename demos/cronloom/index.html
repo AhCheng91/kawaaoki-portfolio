@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CronLoom — Cron expression studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zm0 0v14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M2 12h2m16 0h2M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4c1.4 6.8 2.2 7.6 9 9-6.8 1.4-7.6 2.2-9 9-1.4-6.8-2.2-7.6-9-9 6.8-1.4 7.6-2.2 9-9Zm9-3v6m-3-3h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6m0 3.5h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.2-1.5 4.3-3M14 9c1.1-1.5 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap bar">
+      <h1>
+        <svg class="brand" viewBox="0 0 42 42" aria-hidden="true">
+          <defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#8182ff"/><stop offset="1" stop-color="#4937ec"/></linearGradient></defs>
+          <path fill="url(#ink)" d="M1 21 16 5q5-5 10 0l4 4-5 5-4-4-10 11 10 11 4-4 5 5-4 4q-5 5-10 0Z"/>
+          <path fill="currentColor" d="m14 21 12-13q4-4 8 0l6 7q3 6-1 11L28 37q-6 5-12 0l-2-2 5-5 3 3 12-12-4-5-11 11Z"/>
+          <path fill="#9b9bff" d="m11 21 10 11-5 5L6 26Z"/>
+        </svg>
+        CronLoom
+      </h1>
+      <span class="tagline">Cron expression studio</span>
+      <div class="actions">
+        <button class="quiet guide-btn" id="open-guide" aria-haspopup="dialog"><svg><use href="#i-book"/></svg>Syntax guide</button>
+        <button class="theme" id="theme" data-testid="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+          <span><svg><use href="#i-sun"/></svg></span><span><svg><use href="#i-moon"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap workbench">
+    <div class="controls">
+      <section class="card compose" aria-labelledby="compose-title">
+        <div class="row">
+          <h2 id="compose-title"><svg><use href="#i-compose"/></svg>Compose</h2>
+          <button class="quiet reset" id="reset"><svg><use href="#i-reset"/></svg>Reset</button>
+        </div>
+        <form id="translate-form" autocomplete="off">
+          <label for="natural">Natural language</label>
+          <div class="input-row">
+            <input type="text" id="natural" data-testid="natural-input" aria-describedby="translation" placeholder="Every day at noon" maxlength="300">
+            <button class="primary" data-testid="translate-button"><svg><use href="#i-spark"/></svg>Translate</button>
+          </div>
+          <p class="notice" id="translation" aria-live="polite"></p>
+        </form>
+        <div class="expression">
+          <div class="row">
+            <label for="cron">Cron expression</label>
+            <span id="validity" class="badge" data-testid="validation" aria-live="polite">
+              <svg><use id="state-icon" href="#i-check"/></svg><span id="state-label">Valid</span>
+            </span>
+          </div>
+          <div class="codebox">
+            <input type="text" id="cron" data-testid="cron-input" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="cron-error" placeholder="* * * * *">
+            <button id="copy" data-testid="copy-cron" class="copy" aria-label="Copy cron expression"><svg><use href="#i-copy"/></svg>Copy</button>
+          </div>
+          <p class="notice" id="cron-error" aria-live="polite"></p>
+        </div>
+        <div class="presets">
+          <h3 id="preset-title">Quick presets</h3>
+          <div class="chips" role="group" aria-labelledby="preset-title" data-testid="presets">
+            <button data-cron="*/5 * * * *" data-text="Every 5 minutes">Every 5 min</button>
+            <button data-cron="0 * * * *" data-text="Every hour">Hourly</button>
+            <button data-cron="0 9 * * *" data-text="Every day at 9 AM">Daily 09:00</button>
+            <button data-cron="30 9 * * 1-5" data-text="Every weekday at 9:30 AM">Weekdays 09:30</button>
+            <button data-cron="0 8 * * 1" data-text="Every Monday at 8 AM">Mondays 08:00</button>
+            <button data-cron="0 0 1 * *" data-text="Every month on the 1st at midnight">Monthly 1st</button>
+            <button data-cron="0 0 1 1 *" data-text="Every year on January 1st">Yearly Jan 1</button>
+          </div>
+        </div>
+        <div class="config">
+          <div>
+            <label for="from">Start from</label>
+            <div class="control-icon">
+              <input type="datetime-local" id="from" data-testid="from-input" required>
+              <svg><use href="#i-calendar"/></svg>
+            </div>
+          </div>
+          <div>
+            <label for="count">Run count</label>
+            <div class="control-icon">
+              <select id="count" data-testid="count-select"></select>
+              <svg><use href="#i-down"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="notice" id="start-error" aria-live="polite"></p>
+      </section>
+      <section class="card collision" aria-labelledby="collision-title" data-testid="collision-check">
+        <h2 id="collision-title"><svg><use href="#i-cross"/></svg>Collision check</h2>
+        <form id="compare-form">
+          <label for="second">Compare two schedules over the next 30 days.</label>
+          <div class="input-row">
+            <input type="text" id="second" data-testid="collision-input" maxlength="500" spellcheck="false" autocomplete="off" placeholder="0 9 * * *">
+            <button id="compare" data-testid="check-collisions" class="secondary">Check</button>
+          </div>
+        </form>
+        <div id="comparison" data-testid="collision-results" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="results" aria-labelledby="result-title">
+      <div class="card preview">
+        <div class="summary">
+          <svg id="weave" viewBox="0 0 720 128" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="thread" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#8a88ff" stop-opacity="0"/><stop offset=".43" stop-color="#9e92ff"/><stop offset=".8" stop-color="#6855ff"/><stop offset="1" stop-color="#969aff"/>
+              </linearGradient>
+            </defs>
+            <g id="strands" fill="none" stroke="url(#thread)"></g>
+          </svg>
+          <h2 id="result-title"><svg><use href="#i-activity"/></svg>Results</h2>
+          <p id="explanation" data-testid="explanation" aria-live="polite"></p>
+        </div>
+        <div id="details">
+          <table id="fields" data-testid="field-breakdown" aria-label="Cron field breakdown">
+            <thead><tr><th scope="col">Minute</th><th scope="col">Hour</th><th scope="col">Day</th><th scope="col">Month</th><th scope="col">Weekday</th></tr></thead>
+            <tbody id="breakdown"></tbody>
+          </table>
+          <div class="activity" id="activity-block">
+            <div class="row">
+              <h3>30-day activity</h3>
+              <div class="legend"><span>Active</span><span>Idle</span></div>
+            </div>
+            <svg id="strip" data-testid="activity-strip" role="img"></svg>
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card upcoming">
+        <div class="row">
+          <h2><svg><use href="#i-clock"/></svg><span id="runs-heading">Next 10 runs</span></h2>
+          <span class="zone"><svg><use href="#i-globe"/></svg><span id="timezone"></span></span>
+        </div>
+        <p id="runs-status" aria-live="polite"></p>
+        <ol id="runs" data-testid="next-runs"></ol>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row">
+      <h2 id="guide-title"><svg><use href="#i-book"/></svg>Syntax guide</h2>
+      <form method="dialog"><button aria-label="Close syntax guide" class="quiet"><svg><use href="#i-close"/></svg></button></form>
+    </div>
+    <p>Enter five fields separated by spaces. Each job fires at the start of a matching local minute.</p>
+    <dl>
+      <dt>Minute</dt><dd>0–59</dd><dt>Hour</dt><dd>0–23</dd><dt>Day of month</dt><dd>1–31</dd>
+      <dt>Month</dt><dd>1–12 or JAN–DEC</dd><dt>Weekday</dt><dd>0–7 or SUN–SAT. Sunday is 0 or 7.</dd>
+    </dl>
+    <p>Use <code>*</code> for any value, <code>1,15</code> for a list, <code>9-17</code> for a range and <code>*/5</code> or <code>5-30/10</code> for intervals.</p>
+    <p>When both day fields are restricted, either one can trigger a run. All other fields must match.</p>
+    <p>Shortcuts include <code>@hourly</code>, <code>@daily</code>, <code>@midnight</code>, <code>@weekly</code>, <code>@monthly</code>, <code>@yearly</code> and <code>@annually</code>.</p>
+    <p>Try “every Monday and Friday at noon” or “every month on the 1st at midnight” in Natural language, then press Enter.</p>
+  </dialog>
+</body>
+</html>

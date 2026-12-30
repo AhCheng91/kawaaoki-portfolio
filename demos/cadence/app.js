@@ -39,7 +39,7 @@
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
     $('themeButton').setAttribute('aria-pressed', theme === 'dark');
-    $('themeButton').replaceChildren(demoNodes(icon(theme === 'dark' ? 'sun' : 'moon')));
+    $('themeButton').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
   }
   $('themeButton').onclick = () => {
     theme = theme === 'light' ? 'dark' : 'light';
@@ -129,7 +129,7 @@
     if (list.contains(form)) $('addDialog').append(form);
     list.replaceChildren();
     if (!stats.total) {
-      list.replaceChildren(demoNodes('<div class="empty"><strong>Start with one small habit</strong>Add something you’d like to do each day.</div>'));
+      list.innerHTML = '<div class="empty"><strong>Start with one small habit</strong>Add something you’d like to do each day.</div>';
     }
     for (const h of metrics.rows) {
       if (editing === h.id) { list.append(form); continue; }
@@ -137,14 +137,14 @@
       row.className = 'habit-row';
       row.dataset.testid = 'habit-row';
       const checked = !!data.history[selected]?.includes(h.id);
-      row.replaceChildren(demoNodes(mark(h) +
+      row.innerHTML = mark(h) +
         '<div class="habit-label"></div>' +
         '<span class="streak' + (h.current ? '' : ' inactive') + '" data-testid="current-streak">' +
           icon('fire') + days(h.current) + '</span>' +
         '<button class="checkin" data-testid="check-in"><span>' + icon('check') + '</span></button>' +
         '<button class="more" data-testid="habit-menu" aria-expanded="false">' + icon('dots') + '</button>' +
         '<div class="popover" hidden><button data-testid="edit-habit">' + icon('edit') + 'Edit habit</button>' +
-        '<button class="danger" data-testid="delete-habit">' + icon('trash') + 'Delete habit</button></div>'));
+        '<button class="danger" data-testid="delete-habit">' + icon('trash') + 'Delete habit</button></div>';
       const label = row.querySelector('.habit-label');
       label.textContent = h.name;
       if (h.note) {
@@ -178,17 +178,17 @@
   }
   function renderPerformance() {
     const table = $('performance');
-    table.replaceChildren(demoNodes('<div class="performance-row"><span>Habit</span><span>Current</span><span>Longest</span><span>7 days</span></div>'));
+    table.innerHTML = '<div class="performance-row"><span>Habit</span><span>Current</span><span>Longest</span><span>7 days</span></div>';
     for (const h of metrics.rows) {
       const row = document.createElement('div');
       const total = weekData.days.filter(d => data.history[d.date]?.includes(h.id)).length;
       row.className = 'performance-row';
-      row.replaceChildren(demoNodes('<strong>' + mark(h) + '</strong><span>' + days(h.current) + '</span>' +
-        '<span data-testid="longest-streak">' + days(h.longest) + '</span><span>' + Math.round(total / 7 * 100) + '%</span>'));
+      row.innerHTML = '<strong>' + mark(h) + '</strong><span>' + days(h.current) + '</span>' +
+        '<span data-testid="longest-streak">' + days(h.longest) + '</span><span>' + Math.round(total / 7 * 100) + '%</span>';
       row.querySelector('strong').append(h.name);
       table.append(row);
     }
-    if (!metrics.rows.length) table.replaceChildren(demoNodes('<p class="empty">Add a habit in Overview to start tracking streaks.</p>'));
+    if (!metrics.rows.length) table.innerHTML = '<p class="empty">Add a habit in Overview to start tracking streaks.</p>';
   }
   function selectColor(value) {
     color = value;
@@ -202,7 +202,7 @@
     button.style.setProperty('--habit', 'var(--' + value + ')');
     button.setAttribute('aria-label', value);
     button.title = value;
-    button.replaceChildren(demoNodes(icon('check')));
+    button.innerHTML = icon('check');
     button.onclick = () => selectColor(value);
     $('swatches').append(button);
   }
@@ -294,12 +294,12 @@
   }
   function drawBars() {
     const el = $('bars');
-    if (weekData && el.clientWidth) el.replaceChildren(demoNodes(barSVG(weekData, el.clientWidth, el.clientHeight)));
+    if (weekData && el.clientWidth) el.innerHTML = barSVG(weekData, el.clientWidth, el.clientHeight);
   }
   function drawMap(scroll = false) {
     const el = $('map');
     if (!mapData || !el.clientWidth) return;
-    el.replaceChildren(demoNodes(mapSVG(mapData, el.clientWidth, el.clientHeight)));
+    el.innerHTML = mapSVG(mapData, el.clientWidth, el.clientHeight);
     if (scroll) $('mapScroll').scrollLeft = el.clientWidth;
   }
   function updateMap(scroll) {
@@ -310,8 +310,8 @@
       const total = mapData.cells.reduce((n, c) => n + c.done, 0);
       const perfect = mapData.cells.filter(c => c.level === 4).length;
       const average = data.habits.length ? Math.round(total * 100 / (90 * data.habits.length)) : 0;
-      $('rangeStats').replaceChildren(demoNodes(`<div><strong>${average}%</strong>90-day average</div>
-        <div><strong>${perfect}</strong>Perfect days</div><div><strong>${total}</strong>Check-ins</div>`));
+      $('rangeStats').innerHTML = `<div><strong>${average}%</strong>90-day average</div>
+        <div><strong>${perfect}</strong>Perfect days</div><div><strong>${total}</strong>Check-ins</div>`;
     }
     $('annual').setAttribute('aria-pressed', range === 365);
     $('quarter').setAttribute('aria-pressed', range === 90);
@@ -346,10 +346,10 @@
     $('timerTitle').textContent = timer.mode === 'focus' ? 'Focus timer' : 'Break timer';
     const running = timer.status === 'running';
     const action = running ? 'Pause' : timer.status === 'paused' ? 'Resume' : 'Start ' + timer.mode;
-    $('start').replaceChildren(demoNodes(icon(running ? 'pause' : 'play') + action));
-    $('modeButtons').replaceChildren(demoNodes(['focus', 'break'].map(mode =>
+    $('start').innerHTML = icon(running ? 'pause' : 'play') + action;
+    $('modeButtons').innerHTML = ['focus', 'break'].map(mode =>
       `<button data-mode="${mode}" aria-pressed="${timer.mode === mode}">${mode === 'focus' ? 'Focus' : 'Break'} · ${timer[mode]} min</button>`
-    ).join('')));
+    ).join('');
     $('focusTip').textContent = timer.mode === 'focus' ?
       'When focus ends, your session counts toward today’s total. Start your break when you’re ready.' :
       'Take a breather. The next focus interval will be ready when your break ends.';
@@ -499,46 +499,3 @@
   renderTimer();
   drawMap(true);
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

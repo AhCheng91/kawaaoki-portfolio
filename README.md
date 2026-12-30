@@ -1,83 +1,123 @@
-# Kawaaoki Portfolio Showcase
+# Kawaaoki · Product Catalogue, volume 02
 
-Jace Reid · Kawaaoki presents twelve finished products in a static, searchable catalogue. Open a working preview, browse the original screens and compare Starter ($15), Standard ($40) and Custom ($90) options for each product. The site uses system type, local images and plain HTML, CSS and JavaScript. It works offline with no framework, installation or build.
+Jace Reid’s static portfolio brings together 18 zero-dependency products across six categories. Search the collection, open a working example or its gallery, compare delivery terms and prepare a short project brief. The site uses HTML, CSS, classic JavaScript, local artwork and system fonts. It runs directly from disk and on a static host. No install, build, remote asset or account is required to browse it.
 
 ## Preview locally
 
-Double-click `index.html` in this folder. For a local server, run the following command from the directory containing `fiverr-portfolio/` and open `/fiverr-portfolio/` on port 8000.
+Open `index.html` directly, or run this command in the directory containing it.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Press `/` to search, use arrow keys in the gallery and press Escape to close a preview. Try `index.html?theme=dark` or `index.html?theme=light&project=prism`. A URL theme takes precedence on arrival. Use the header switch to save your preference when browser storage is available.
+Open `/` on the local server at port 8000. Use `/?theme=light`, `/?theme=dark` or `/?project=prism&theme=light` for repeatable entry views. A theme query takes priority on load, followed by the saved choice in `kawaaoki-theme` and then the system setting. Press `/` to search and Escape to close the active sheet or menu or clear filters. Use the arrow keys in the gallery. Category controls scroll sideways on narrow screens.
+
+The estimate stays on the page. “Use this scope” prepares a summary in the footer. A clipboard restriction can require manual copying. File storage and clipboard support depend on browser settings. Only the studio link in the footer points outside the site.
 
 ## Deploy to GitHub Pages
 
-1. Copy the **contents** of this folder, including `.nojekyll`, to the root of your publishing branch. Keep `index.html`, `assets/` and `demos/` together.
-2. For a project site, use a repository with your chosen project name. For a user site, use the repository named after your GitHub username followed by `.github.io`.
-3. In **Settings → Pages**, choose **Deploy from a branch**, select the branch and **/(root)**, then save.
-4. Open the published page, try a project and follow its live demo link. All local paths are relative, so the same files work at either location.
+1. Publish the **contents** of `site/`, including the hidden `.nojekyll` file. Place `index.html` at the publishing root. For a project site use the project repository. For a user site use the repository named for the user’s Pages domain.
+2. In repository Settings, open Pages and select deployment from a branch. Select the branch and root directory containing these files, then save.
+3. Visit the published root or the project subpath and open a product. Asset and demo references are relative. There is no package build, framework configuration or variable setup.
 
-No build command or environment variables are needed. The only outgoing catalogue link is the contact placeholder `https://kawaaoki.cv`. Replace it before sharing if you use another address.
+## File map
 
-## File guide
-
-| Path | Contents |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | Masthead, cover, project slots, reusable card, reader and footer |
-| `styles.css` | Light and dark palettes, typography, print-inspired cover and responsive layout |
-| `data.js` | Classic script defining `window.KAWAAOKI` with brand, categories, tiers, process, faqs and projects |
-| `app.js` | Filters, sorting, gallery, keyboard controls and copy action |
-| `assets/covers/`, `assets/shots/` | 12 original covers and 28 additional screenshots |
-| `demos/` | Standalone runtime files with a common `<id>/index.html` entry |
-| `tests/portfolio.test.mjs` | Inventory, asset, source and byte checks |
-| `scripts/verify-browser.mjs`, `verify.sh` | Offline Chromium checks and combined verification |
-| `screenshots/` | Desktop light, dark and detail views at 1440 × 900 and mobile at 390 × 844 |
+| `index.html`, `styles.css`, `app.js` | Page, themes, responsive layout, controls, dialog and calculator |
+| `projects.json`, `data.js` | Human-edited catalogue and its generated browser copy |
+| `assets/ridges.png` | Original two-color landscape illustration with transparency |
+| `assets/covers/`, `assets/shots/` | Source covers and product screenshots |
+| `demos/<id>/index.html` | Local preview entry for each product |
+| `scripts/inventory.mjs`, `scripts/source.mjs` | Fixed edition, file maps and source document reader |
+| `scripts/build-catalog.mjs` | Source comparison, file copy and data generation |
+| `scripts/validate-catalog.mjs`, `scripts/audit.mjs` | Standalone content, file and text checks |
+| `tests/catalog.test.mjs` | Independent catalogue tests using Node’s test runner |
+| `scripts/verify-browser.mjs`, `screenshots/` | Chromium verification and four viewport captures |
+| `verify.sh`, `.nojekyll` | Local verification entry and static publishing marker |
 
-## Recorded product checks
+## Products
 
-These are the results recorded in the original project guides. The portfolio verifier checks the catalogue and preview bundle separately.
+All prices are USD. The package order is Basic, Standard, Premium. The lower ladder includes four developer tools and two data products. Glyph follows the higher ladder.
 
-| ID | Product | Passed |
-| --- | --- | ---: |
-| prism | Prism · Color System Studio | 71 |
-| tidemark | Tidemark · Local Data Cleaner | 52 |
-| cairn | Cairn · Expense Ledger | 71 |
-| cadence | Cadence · Habit Tracker | 63 |
-| invoice | Invoice & Quote Studio | 58 |
-| trellis | Trellis · Kanban Lite | 71 |
-| markdown | Markdown Deck Studio | 61 |
-| drift | Drift · Pomodoro Mixer | 75 |
-| cardmint | Cardmint · QR Card Studio | 77 |
-| glyph | Glyph · Regex Workbench | 75 |
-| folio | Folio · Resume Studio | 70 |
-| rillway | Rillway · SaaS Landing | 30 |
-| **Total** | **12 products** | **774** |
+| ID | Source folder | Category | Tests | Tiers |
+| --- | --- | --- | ---: | --- |
+| prism | fiverr-demo-color-system | Design & Media | 71 | $15 / $40 / $90 |
+| cronloom | fiverr-demo-cronloom | Developer Tools | 65 | $15 / $35 / $75 |
+| tidemark | fiverr-demo-data-cleaner | Data & Ops | 52 | $15 / $40 / $90 |
+| diffvault | fiverr-demo-diffvault | Developer Tools | 65 | $15 / $35 / $75 |
+| cairn | fiverr-demo-expense-ledger | Finance & Business | 71 | $15 / $40 / $90 |
+| cadence | fiverr-demo-habit-tracker | Productivity | 63 | $15 / $40 / $90 |
+| invoice | fiverr-demo-invoice-studio | Finance & Business | 58 | $15 / $40 / $90 |
+| trellis | fiverr-demo-kanban-lite | Productivity | 71 | $15 / $40 / $90 |
+| logprism | fiverr-demo-logprism | Data & Ops | 60 | $15 / $35 / $75 |
+| markdown | fiverr-demo-markdown-deck | Design & Media | 61 | $15 / $40 / $90 |
+| marklens | fiverr-demo-marklens | Data & Ops | 65 | $15 / $35 / $75 |
+| drift | fiverr-demo-pomodoro-mixer | Productivity | 75 | $15 / $40 / $90 |
+| cardmint | fiverr-demo-qr-card-studio | Design & Media | 77 | $15 / $40 / $90 |
+| ratecraft | fiverr-demo-ratecraft | Developer Tools | 60 | $15 / $35 / $75 |
+| glyph | fiverr-demo-regex-workbench | Developer Tools | 75 | $15 / $40 / $90 |
+| folio | fiverr-demo-resume-studio | Landing & Portfolio | 70 | $15 / $40 / $90 |
+| rillway | fiverr-demo-saas-landing | Landing & Portfolio | 30 | $15 / $40 / $90 |
+| schemaforge | fiverr-demo-schemaforge | Developer Tools | 61 | $15 / $35 / $75 |
 
-Tidemark opens its generated quality report. Markdown Deck Studio opens a generated presentation with a separate [report](demos/markdown/report.html). These two previews ship without their command-line generators. Rillway simulates an inbox and prepares an email draft locally. It does not submit leads. Nine bundled browser apps use restricted DOM construction in place of their original string insertion routines. The gallery PNGs are unchanged.
+## Catalogue pipeline
+
+`projects.json` holds the editorial copy, tags, gallery captions, recorded counts, package terms and preview paths. Edit it in two-space JSON. Keep the inventory in step with an intentional change of edition. Never edit `data.js` by hand. Only maintainers with the separate read-only source library need this command.
+
+```sh
+node scripts/build-catalog.mjs --source /data/home/kawaaoki-portfolio-v2/source/fiverr-templates
+```
+
+The builder compares all 18 folder names, matches each published product name to the README heading before the descriptor, checks the verification section and reads the gig terms from the listing or embedded README copy. It compares prices, exact scope lines, turnaround and revision counts. It copies and compares 142 files byte for byte, including 18 covers, 51 additional shots and 73 demo files. It recalculates totals, formats the JSON and writes a single assignment to `window.KAWAAOKI`. The page reads that object without loading JSON over the network.
+
+Sixteen previews are interactive browser products. Tidemark shows the generated quality report. Markdown Deck Studio shows the generated presentation and includes a companion `demos/markdown/report.html`. The catalogue contains preview runtimes only. The complete Cardmint library includes four modules referenced from the page plus its CSV helper. Delivery scope depends on the tier, even when the preview shows the full tool.
+
+`validate-catalog.mjs` needs only the shipped site. It checks the inventory and prices, counts, paths, PNG structure, links, rendering operations and full text tree. `verify-browser.mjs` launches Chromium over a debugging pipe, uses an ephemeral loopback port and deletes its temporary browser profile on exit. It verifies preview content on the local server, where the frames share the parent origin. A separate disk visit verifies the cards and covers.
+
+### Estimator formula
+
+1. Choose a product or category. Start with one page. Each extra page and each selected add-on counts as one scope unit.
+2. With zero or one unit, use Basic and Standard as the lower and upper anchors. At two or more units, use Standard and Premium. For a category use the minimum lower and maximum upper price among its products.
+3. Multiply both anchors by `1 + 0.15 × extra pages + 0.10 × add-ons`. Apply the pace factor of 0.90 for Relaxed, 1.00 for Standard or 1.35 for Rush.
+4. Apply the Basic price floor and round each endpoint to the nearest USD. For example, CronLoom with two screens and standard delivery yields $17 – $40. The breakdown shows the anchors and both factors.
+
+These multipliers are planning assumptions for a custom brief. A larger scope or a faster pace can exceed the listed packages. Reference estimate only — final quote after a short brief.
+
+## Recorded checks
+
+These counts come from the source READMEs. They describe prior product test runs. The separate catalogue suite below checks this edition.
+
+| Category | Products | Recorded automated checks |
+| --- | ---: | ---: |
+| Developer Tools | 5 | 326 |
+| Design & Media | 3 | 209 |
+| Data & Ops | 3 | 177 |
+| Finance & Business | 2 | 129 |
+| Productivity | 3 | 209 |
+| Landing & Portfolio | 2 | 100 |
+| **Total** | **18** | **1,150** |
 
 ## Verification
 
-From this folder, run the first command for the Node.js 22 suite or the second for the full check with Chromium installed.
+Run in this directory using Node 22 and Chromium. The Bash wrapper executes the first three checks in order, without running the source builder. It needs no installation or external connection.
 
 ```sh
 node --test tests/*.test.mjs
-bash verify.sh
+node scripts/validate-catalog.mjs
+node scripts/verify-browser.mjs
+./verify.sh
 ```
 
-The full check runs the suite, exercises the page from disk, opens the samples and refreshes all four PNGs. Chromium uses a disposable profile under this folder with sandboxing disabled for this local check. Use the script only with trusted files.
+| Check | Result |
+| --- | --- |
+| Node | 13 passed, 0 failed |
+| Catalogue | 18 projects, 0 issues and 0 text hits |
+| Desktop | 18 covers, Developer Tools 5, cron 1, empty 0, reset 18, all four sorts and theme switching |
+| Preview | All 18 frames loaded with title and body text, gallery and deep link checked |
+| Scope | Five ranges, summary and FAQ checked |
+| Mobile | Touch menu, one-column grid and full-height dialog, layout checks down to 320 px |
+| Disk | 18 cards and covers |
+| Browser audit | 0 non-local requests, 0 console or runtime errors |
 
-## Customize
-
-Edit project descriptions, notes, tiers and questions in `data.js`. Keep each ID aligned with its article in `index.html`, its gallery files and its demo folder. Update visible pricing in the opening copy if you change the offer. Change the palette in the two theme blocks in `styles.css`. Update the contact address in `index.html`, `data.js` and the link check together.
-
-Catalogue by Jace Reid · Kawaaoki, 2026. All demos are fictional samples. Client work uses the buyer’s own approved content.
-
-## Live site
-
-https://ahcheng91.github.io/kawaaoki-portfolio/
-
-## License
-
-MIT License. Copyright (c) 2026 Jace Reid · Kawaaoki. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+The latest viewport PNGs are `desktop-home.png`, `desktop-grid.png` and `preview-modal.png` at 1440×900 and `mobile-home.png` at 390×844 in `screenshots/`. The phone is an emulated Chromium viewport at device scale 1. Native device behavior, other browser engines and a live Pages deployment have not been tested.

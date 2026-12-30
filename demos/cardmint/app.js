@@ -28,7 +28,7 @@
     layers:'<path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>'
   };
   const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
-  all('[data-icon]').forEach(el=>el.replaceChildren(demoNodes(icon(el.dataset.icon))));
+  all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
   const sample=safe.contact({name:'Avery Quinn',company:'Forma Studio',title:'Creative Director',phone:'+1 (415) 555-0168',email:'avery@forma.example',website:'forma.example'});
   const keys=['accent','background','text'], targets={website:'Website',email:'Email',phone:'Phone',vcard:'vCard'};
   const params=new URLSearchParams(location.search);
@@ -97,7 +97,7 @@
     const b=document.createElement('button');
     b.dataset.template=id; b.dataset.testid='template-'+id;
     const thumb=art.render(sample,{template:id}).replace(/(id="|url\(#)(mesh|line|glow|shade)/g,'$1small$2');
-    b.replaceChildren(demoNodes('<span class="thumb" aria-hidden="true">'+thumb+'<i>'+icon('check')+'</i></span>'+safe.html(d.name)));
+    b.innerHTML='<span class="thumb" aria-hidden="true">'+thumb+'<i>'+icon('check')+'</i></span>'+safe.html(d.name);
     b.onclick=()=>edit(()=>Object.assign(state,{template:id},theme(id)));
     $('templates').append(b);
   }
@@ -114,8 +114,8 @@
     const name=key[0].toUpperCase()+key.slice(1);
     const el=document.createElement('div');
     el.className='color';
-    el.replaceChildren(demoNodes('<input type="color" data-testid="color-'+key+'" id="'+key+'"><label for="'+key+'">'+name+'</label>'+
-      '<div class="hex"><input type="text" pattern="#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})" required maxlength="7" aria-label="'+name+' hex color" data-testid="hex-'+key+'"><button title="Choose '+key+' color" aria-label="Choose '+key+' color">'+icon('drop')+'</button></div>'));
+    el.innerHTML='<input type="color" data-testid="color-'+key+'" id="'+key+'"><label for="'+key+'">'+name+'</label>'+
+      '<div class="hex"><input type="text" pattern="#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})" required maxlength="7" aria-label="'+name+' hex color" data-testid="hex-'+key+'"><button title="Choose '+key+' color" aria-label="Choose '+key+' color">'+icon('drop')+'</button></div>';
     $('colors').append(el);
     const picker=$(key),hex=el.querySelector('.hex input');
     el.querySelector('button').onclick=()=>picker.click();
@@ -150,7 +150,7 @@
     const row=document.createElement('div');row.className='link';
     field('label'+i,'Platform',row); field('value'+i,'Handle or URL',row);
     const del=document.createElement('button');
-    del.setAttribute('aria-label','Remove social link '+(i+1));del.replaceChildren(demoNodes(icon('close')));
+    del.setAttribute('aria-label','Remove social link '+(i+1));del.innerHTML=icon('close');
     del.onclick=()=>edit(()=>{
       state.contact.socials.splice(i,1);state.contact.socials.push({label:'',value:''});state.links--;
     });
@@ -204,7 +204,7 @@
     else {
       try {
         const q=CardQR.encode(data,state.level);
-        meta.replaceChildren(demoNodes(icon('qr')+[targets[state.target],q.bytes+' bytes','V'+q.version,q.size+' × '+q.size,'ECC '+q.level].join('<b></b>')));
+        meta.innerHTML=icon('qr')+[targets[state.target],q.bytes+' bytes','V'+q.version,q.size+' × '+q.size,'ECC '+q.level].join('<b></b>');
       } catch(e) { qrError=e.message; }
     }
     if(qrError) meta.textContent=qrError;
@@ -212,7 +212,7 @@
     const preview=$('preview');
     preview.className=state.format+' '+state.template;
     currentSVG=art.render(state.contact,{...state,showQR:state.showQR&&!qrError});
-    preview.replaceChildren(demoNodes(currentSVG));
+    preview.innerHTML=currentSVG;
     $('dimensions').textContent=state.format==='poster'?'2160 × 2700 px · 2×':'2100 × 1200 px · 2×';
   }
   function setZoom(n) {
@@ -234,7 +234,7 @@
   $('expand').onclick=()=>{
     const wide=document.body.classList.toggle('wide');
     const b=$('expand');
-    b.replaceChildren(demoNodes(icon(wide?'shrink':'expand')));
+    b.innerHTML=icon(wide?'shrink':'expand');
     b.title=wide?'Exit expanded preview':'Expand preview';b.setAttribute('aria-label',b.title);
     setZoom(100);
   };
@@ -287,46 +287,3 @@
   state=restore();
   refresh();
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

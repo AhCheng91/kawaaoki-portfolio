@@ -215,10 +215,10 @@
   L.channels.forEach(([id, name, symbol]) => {
     const row = document.createElement('div');
     row.className = 'sound';
-    row.replaceChildren(demoNodes('<label for="level-' + id + '">' + icon(symbol) + name + '</label>' +
+    row.innerHTML = '<label for="level-' + id + '">' + icon(symbol) + name + '</label>' +
       '<input type="range" id="level-' + id + '" min="0" max="100" data-testid="volume-' + id + '">' +
       '<output for="level-' + id + '"></output><button class="switch" role="switch" aria-label="' +
-      name + '" data-testid="toggle-' + id + '"></button>'));
+      name + '" data-testid="toggle-' + id + '"></button>';
     const input = row.querySelector('input'), output = row.querySelector('output'), toggle = row.querySelector('button');
     toggle.onclick = event => {
       const c = data.mixer.mix[id];
@@ -247,7 +247,7 @@
     const b = document.createElement('button');
     b.dataset.preset = index;
     b.dataset.testid = 'preset-' + index;
-    if (index < 3) b.replaceChildren(demoNodes(icon(['rain','fire','waveform'][index])));
+    if (index < 3) b.innerHTML = icon(['rain','fire','waveform'][index]);
     b.append(preset.name);
     b.onclick = event => {
       data.mixer.mix = structuredClone(preset.mix);
@@ -263,7 +263,7 @@
       const group = document.createElement('span');
       group.className = 'saved';
       const remove = document.createElement('button');
-      remove.replaceChildren(demoNodes(icon('close')));
+      remove.innerHTML = icon('close');
       remove.dataset.testid = 'delete-preset-' + index;
       remove.setAttribute('aria-label', 'Delete ' + preset.name);
       remove.onclick = () => ask('Delete mix?', 'Remove “' + preset.name + '” from saved mixes?', () => {
@@ -309,7 +309,7 @@
     $('next').textContent = 'Up next · ' + L.phases[L.nextPhase(t, data.timer)];
     const button = $('start');
     const label = running ? 'Pause' : t.status === 'paused' ? 'Resume' : t.phase === 'focus' ? 'Start focus' : 'Start break';
-    if (label !== button.textContent.trim()) button.replaceChildren(demoNodes(icon(running ? 'pause' : 'play') + label));
+    if (label !== button.textContent.trim()) button.innerHTML = icon(running ? 'pause' : 'play') + label;
     all('[data-phase]').forEach(b => b.setAttribute('aria-pressed', b.dataset.phase === t.phase));
     document.title = (running ? text + ' · ' + L.phases[t.phase] : 'Drift') + ' — Focus studio';
   }
@@ -404,7 +404,7 @@
       remove.className = 'icon';
       remove.dataset.testid = 'delete-session';
       remove.setAttribute('aria-label', 'Delete ' + L.phases[item.phase] + ' on ' + item.date);
-      remove.replaceChildren(demoNodes(icon('trash')));
+      remove.innerHTML = icon('trash');
       remove.onclick = () => ask('Delete session?', 'This removes one session and updates your stats.', () => {
         data.sessions.splice(data.sessions.indexOf(item), 1);
         save('sessions');
@@ -544,46 +544,3 @@
   }
   init(params.get('phase') === 'break' ? 'short' : 'focus');
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

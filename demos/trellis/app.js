@@ -39,7 +39,7 @@
       : `<path d="${paths[name]}"/>`
     return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shape}</svg>`
   }
-  document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(demoNodes(icon(el.dataset.icon))))
+  document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon))
   function avatar(name) {
     const i = L.people.indexOf(name)
     if (i === -1) return `<span class="initials" title="${esc(name || 'Unassigned')}">${esc(name ? name.split(' ').map(w => w[0]).join('').slice(0,2) : '–')}</span>`
@@ -103,7 +103,7 @@
   function applyTheme() {
     const current = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme
     document.documentElement.dataset.theme = current
-    $('theme').replaceChildren(demoNodes(icon(current === 'dark' ? 'moon' : 'sun', 20)))
+    $('theme').innerHTML = icon(current === 'dark' ? 'moon' : 'sun', 20)
     $('theme').title = 'Theme: ' + theme
   }
   media.addEventListener('change', applyTheme)
@@ -137,7 +137,7 @@
     if (!el) return
     const values = L.burndown(board, sprint, today)
     if (!values.length) {
-      el.replaceChildren(demoNodes('<p class="empty">Move cards out of Backlog to see the burndown.</p>'))
+      el.innerHTML = '<p class="empty">Move cards out of Backlog to see the burndown.</p>'
       return
     }
     const w = el.clientWidth, h = el.clientHeight
@@ -151,7 +151,7 @@
     const actual = values.filter(v => v.actual !== null)
     const line = actual.map(v => x(v.day) + ',' + y(v.actual)).join(' ')
     const title = v => (v.day ? dateText(v.date) : 'Start') + ' · Ideal ' + Math.round(v.ideal*10)/10 + (v.actual === null ? '' : ' · Actual ' + v.actual)
-    el.replaceChildren(demoNodes(`<svg width="${w}" height="${h}" role="img" aria-label="Points remaining by sprint day. ${actual.map(title).join('. ')}">
+    el.innerHTML = `<svg width="${w}" height="${h}" role="img" aria-label="Points remaining by sprint day. ${actual.map(title).join('. ')}">
       <defs>
         <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--line)" stop-opacity=".22"/><stop offset="1" stop-color="var(--line)" stop-opacity=".015"/></linearGradient>
         <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="var(--muted)" opacity=".13"/></pattern>
@@ -168,7 +168,7 @@
       <polyline fill="none" stroke="var(--line)" stroke-width="${big ? 3.2 : 2.6}" stroke-linejoin="round" points="${line}"/>` : ''}
       ${actual.map(v => `<circle cx="${x(v.day)}" cy="${y(v.actual)}" r="${big?4:3}" fill="var(--paper)" stroke="var(--line)" stroke-width="2"><title>${title(v)}</title></circle>`).join('')}
       ${values.map(v => `<rect x="${x(v.day)-dx/2}" y="0" width="${dx}" height="${base+4}" fill="transparent"><title>${title(v)}</title></rect>`).join('')}
-    </svg>`))
+    </svg>`
   }
   const observer = new ResizeObserver(drawPlot)
   function sprintHTML(st) {
@@ -221,8 +221,8 @@
   }
   function drawLanes() {
     const visible = matches()
-    $('lanes').replaceChildren(demoNodes(board.lanes.map(l => laneHTML(l,visible)).join('')))
-    $('showing').replaceChildren(demoNodes(`Showing <b>${visible.length}</b> of <b>${board.cards.length}</b> cards`))
+    $('lanes').innerHTML = board.lanes.map(l => laneHTML(l,visible)).join('')
+    $('showing').innerHTML = `Showing <b>${visible.length}</b> of <b>${board.cards.length}</b> cards`
     $('hide').checked = !!filters.hide
     const chips = []
     for (const [name, value] of Object.entries(filters)) {
@@ -230,11 +230,11 @@
       chips.push([name, name === 'hide' ? 'Hide done' : value === '_none' ? 'Unassigned' : value])
     }
     for (const id of filters.labels || []) chips.push(['label.'+id, L.get(board.labels,id).name])
-    $('chips').replaceChildren(demoNodes(chips.length ? chips.map(([id, text]) =>
+    $('chips').innerHTML = chips.length ? chips.map(([id, text]) =>
       `<button data-action="removeFilter" data-id="${id}"><span>${esc(text)}</span>${icon('x',14)}</button>`).join('') +
-      '<button data-action="clear" data-testid="clear-filters">Clear filters</button>' : ''))
+      '<button data-action="clear" data-testid="clear-filters">Clear filters</button>' : ''
     $('filterButton').classList.toggle('chosen', !!(filters.labels?.length || filters.priority || filters.assignee))
-    $('team').replaceChildren(demoNodes(L.people.slice(1).map(name => `<button data-action="member" data-name="${name}" title="Filter by ${name}" aria-pressed="${filters.assignee === name}">${avatar(name)}</button>`).join('')))
+    $('team').innerHTML = L.people.slice(1).map(name => `<button data-action="member" data-name="${name}" title="Filter by ${name}" aria-pressed="${filters.assignee === name}">${avatar(name)}</button>`).join('')
   }
   function render() {
     hidePopup()
@@ -244,17 +244,17 @@
     $('sprintTab').setAttribute('aria-pressed', planning)
     $('boardView').hidden = planning
     $('sprintView').hidden = !planning
-    $('status').replaceChildren(demoNodes(icon('drive',16) + (demo ? 'Demo mode' : saved ? 'Saved locally' : 'Memory only')))
+    $('status').innerHTML = icon('drive',16) + (demo ? 'Demo mode' : saved ? 'Saved locally' : 'Memory only')
     const st = L.stats(board,today)
     observer.disconnect()
-    $('overview').replaceChildren(demoNodes(''))
-    $('sprintView').replaceChildren(demoNodes(''))
-    if (planning) $('sprintView').replaceChildren(demoNodes(sprintHTML(st)))
+    $('overview').innerHTML = ''
+    $('sprintView').innerHTML = ''
+    if (planning) $('sprintView').innerHTML = sprintHTML(st)
     else {
-      $('boardName').replaceChildren(demoNodes(`<span>${esc(board.name)}</span>${icon('down',20)}`))
-      $('overview').replaceChildren(demoNodes(`<div class="summary">${phase()}${progress(st)}</div>
+      $('boardName').innerHTML = `<span>${esc(board.name)}</span>${icon('down',20)}`
+      $('overview').innerHTML = `<div class="summary">${phase()}${progress(st)}</div>
         <div class="metrics">${metrics(st).map(([glyph,title,value]) => `<div>${icon(glyph,16)}${title}<strong class="${glyph==='clock'&&value?'late':''}">${value}</strong></div>`).join('')}</div>
-        ${chartFrame()}`))
+        ${chartFrame()}`
       drawLanes()
     }
     drawPlot()
@@ -274,7 +274,7 @@
     hidePopup()
     opener = button
     button.setAttribute('aria-expanded','true')
-    popup.replaceChildren(demoNodes(html))
+    popup.innerHTML = html
     popup.className = wide ? 'wide' : ''
     popup.hidden = false
     const box = button.getBoundingClientRect()
@@ -308,9 +308,9 @@
   const btn = (action,label,style='') => `<button class="btn ${style}" type="button" data-action="${action}" data-testid="${action}">${label}</button>`
   function dialog(title,html,saveLabel,save,destructive=false,extra='') {
     $('dialogTitle').textContent = title
-    $('fields').replaceChildren(demoNodes(html))
+    $('fields').innerHTML = html
     $('error').textContent = ''
-    $('actions').replaceChildren(demoNodes(extra + (save ? btn('cancel','Cancel') + `<button class="btn ${destructive?'remove':'primary'}" data-testid="save" type="submit">${saveLabel}</button>` : btn('cancel','Close'))))
+    $('actions').innerHTML = extra + (save ? btn('cancel','Cancel') + `<button class="btn ${destructive?'remove':'primary'}" data-testid="save" type="submit">${saveLabel}</button>` : btn('cancel','Close'))
     onSave = save
     if (!modal.open) modal.showModal()
     modal.scrollTop = 0
@@ -380,7 +380,7 @@
     const name = $('editor').elements.labelName
     draft = L.saveLabel(draft,null,name.value,$('editor').elements.color.value)
     const current = new FormData($('editor')).getAll('labels')
-    $('fields').querySelector('.choices').replaceChildren(demoNodes(checks(draft.labels,[...current,draft.labels.at(-1).id])))
+    $('fields').querySelector('.choices').innerHTML = checks(draft.labels,[...current,draft.labels.at(-1).id])
     name.value = ''
     $('fields').querySelector('details').open = false
     $('error').textContent = ''
@@ -691,51 +691,8 @@
     commit(L.moveCard(board,id,lane,index,today),'Card moved')
   })
   document.addEventListener('dragend',endDrag)
-  $('owner').replaceChildren(demoNodes('<span title="Avery Quinn">AQ</span>'))
+  $('owner').innerHTML = '<span title="Avery Quinn">AQ</span>'
   applyTheme()
   render()
   if (!saved) toast('Stored data unavailable. Using a sample until your next change.')
 })()
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

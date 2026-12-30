@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RateCraft · Rate limit playground</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a9 9 0 1 1 1.8 8M3 4v6h6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13.2A9 9 0 1 1 10.8 3.1a7.4 7.4 0 0 0 10 10.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13h4l3-10 5.5 18L18 9l2 4h2"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c2 1.6 5 3 8 3v7q0 6-8 10-8-4-8-10V5c3 0 6-1.4 8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 0-6.4 3.2L6 16m-3.7-1.5A4 4 0 1 0 10 16h8m-2.1 3.4A4 4 0 1 0 16 12.5L12 6"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3h-2M1.5 12v3m21-3v3M9 12v3m6-3v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5 18.5 18.5"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 11-13h-9z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-gap" viewBox="0 0 24 24"><path d="M3 5v14m18-14v14M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 14H3l4 4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="brand-color" x2=".8" y2="1"><stop stop-color="#8878ff"/><stop offset="1" stop-color="#4e36e7"/></linearGradient></defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#brand-color)"/>
+          <g fill="white" transform="skewX(-14)">
+            <rect x="14" y="20" width="5.4" height="9" rx="1.6"/>
+            <rect x="22" y="15" width="5.4" height="14" rx="1.6"/>
+            <rect x="30" y="10" width="5.4" height="19" rx="1.6"/>
+          </g>
+        </svg>
+        <h1>RateCraft</h1>
+      </div>
+      <span class="tagline">Rate limit playground</span>
+      <span class="offline"><i></i>Runs locally</span>
+      <button class="guide" id="guide" type="button"><svg class="ico"><use href="#i-terminal"/></svg>CLI guide</button>
+      <button type="button" id="theme" data-testid="theme-toggle" aria-label="Dark theme" title="Toggle dark theme" aria-pressed="false" class="icon-button">
+        <svg class="ico"><use id="theme-icon" href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside class="panel setup">
+      <div class="section-head">
+        <h2><svg class="ico"><use href="#i-sliders"/></svg>Simulation setup</h2>
+        <button id="reset" type="button" class="icon-button" aria-label="Reset settings" title="Reset settings"><svg class="ico"><use href="#i-reset"/></svg></button>
+      </div>
+      <form id="setup-form">
+        <div class="field">
+          <label for="algo">Algorithm</label>
+          <div class="control select">
+            <svg class="ico"><use href="#i-layers"/></svg>
+            <select id="algo" data-testid="algorithm" aria-describedby="algo-description">
+              <option value="permit-bucket">Permit bucket</option>
+              <option value="leaky-bucket">Leaky bucket</option>
+              <option value="fixed-window">Fixed window</option>
+              <option value="sliding-log">Sliding window log</option>
+              <option value="sliding-counter">Sliding window counter</option>
+            </select>
+            <svg class="ico"><use href="#i-down"/></svg>
+          </div>
+          <p id="algo-description" class="description"></p>
+        </div>
+        <div class="pair" id="bucket-fields">
+          <div class="field">
+            <label for="rate">Rate</label>
+            <div class="control"><input id="rate" data-testid="rate" type="number" step="any" min="0.00001157" max="250000" required><span>req/s</span></div>
+          </div>
+          <div class="field">
+            <label for="burst">Burst</label>
+            <div class="control"><input id="burst" data-testid="burst" type="number" min="1" max="250000" required><span>req</span></div>
+          </div>
+        </div>
+        <div class="pair" id="window-fields" hidden>
+          <div class="field"><label for="limit">Limit</label><div class="control"><input id="limit" type="number" min="1" max="250000" required><span>req</span></div></div>
+          <div class="field"><label for="window">Window</label><div class="control"><input id="window" type="number" min="1" max="86400" required><span>sec</span></div></div>
+        </div>
+        <div class="field boundary">
+          <label for="pattern">Traffic pattern</label>
+          <div class="control select">
+            <svg class="ico"><use href="#i-wave"/></svg>
+            <select id="pattern" data-testid="pattern">
+              <option value="steady">Steady</option>
+              <option value="bursty">Bursty</option>
+              <option value="ramp">Ramp</option>
+              <option value="spiky">Spiky</option>
+              <option value="diurnal">Diurnal</option>
+              <option value="custom">Custom offsets</option>
+            </select>
+            <svg class="ico"><use href="#i-down"/></svg>
+          </div>
+        </div>
+        <div id="offset-field" class="field" hidden>
+          <label for="offsets">Offsets in seconds</label>
+          <textarea id="offsets" rows="2" required>0, 0.1, 0.1, 0.2, 1, 2, 2, 3</textarea>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="duration">Duration</label><div class="control"><input id="duration" data-testid="duration" type="number" min="1" max="86400" required><span>sec</span></div></div>
+          <div class="field"><label for="seed">Seed</label><div class="control"><input id="seed" data-testid="seed" type="number" min="0" max="4294967295" required>
+            <button id="shuffle" type="button" class="icon-button" title="Randomize seed" aria-label="Randomize seed"><svg class="ico"><use href="#i-dice"/></svg></button>
+          </div></div>
+        </div>
+        <div class="presets boundary">
+          <h3>Quick presets</h3>
+          <div class="preset-grid">
+            <button type="button" data-preset="public" title="10 per second, burst 20"><svg class="ico"><use href="#i-globe"/></svg>Public API</button>
+            <button type="button" data-preset="login" title="5 per minute"><svg class="ico"><use href="#i-shield"/></svg>Login endpoint</button>
+            <button type="button" data-preset="webhook" title="30 per second, burst 60"><svg class="ico"><use href="#i-hook"/></svg>Webhook</button>
+            <button type="button" data-preset="internal" title="2 per second, burst 4"><svg class="ico"><use href="#i-bot"/></svg>Internal scraper</button>
+          </div>
+        </div>
+        <button class="primary" type="submit" id="simulate" data-testid="simulate"><svg class="ico"><use href="#i-play"/></svg>Simulate</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </aside>
+
+    <div class="results" data-testid="results">
+      <p class="sr-only" aria-live="polite" id="summary"></p>
+      <section class="stats" id="stats" data-testid="stats" aria-label="Simulation metrics"></section>
+      <section class="panel analysis">
+        <div id="chart-view">
+          <div class="section-head">
+            <h2>Traffic timeline</h2>
+            <div class="legend">
+              <span><i class="allowed"></i>Allowed</span>
+              <span><i class="blocked"></i>Blocked</span>
+              <span title="Accepted requests per second over the trailing 10 seconds"><i class="rolling"></i>Rolling rate (req/s)</span>
+            </div>
+          </div>
+          <div class="chart" id="chart">
+            <svg id="timeline" data-testid="timeline" role="img" aria-label="Accepted and blocked requests with rolling rate" tabindex="0"></svg>
+            <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+        </div>
+        <div id="compare-view" hidden>
+          <div class="section-head"><h2>Compare all algorithms</h2></div>
+          <div class="table-wrap" tabindex="0">
+            <table data-testid="comparison">
+              <thead><tr><th>Algorithm</th><th>Allowed %</th><th>Blocked</th><th>Peak / 10s</th><th>Verdict</th></tr></thead>
+              <tbody id="ranking"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="chart-footer">
+          <div class="context">
+            <span><svg class="ico"><use href="#i-box"/></svg><b id="total"></b> requests</span>
+            <span title="At 200 ms average service time, with requests paced to the sustained rate"><span class="wide">Suggested</span> concurrency <b id="concurrency"></b><svg class="ico"><use href="#i-info"/></svg></span>
+          </div>
+          <button type="button" id="compare" data-testid="compare" aria-pressed="false" aria-controls="compare-view" title="Compare all algorithms"><svg class="ico"><use href="#i-compare"/></svg><span>Compare<span class="wide"> algorithms</span></span></button>
+        </div>
+      </section>
+
+      <section class="panel config" aria-label="Generated config">
+        <div class="section-head">
+          <h2><svg class="ico"><use href="#i-code"/></svg>Generated config</h2>
+          <div class="actions">
+            <button type="button" id="download" data-testid="download" aria-label="Download" title="Download file"><svg class="ico"><use href="#i-download"/></svg><span class="wide">Download</span></button>
+            <button type="button" id="copy" data-testid="copy"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+        <div class="tabs" data-testid="config-tabs" role="tablist" aria-label="Configuration format">
+          <button role="tab" id="tab-nginx" data-target="nginx" aria-controls="snippet" aria-selected="true">
+            <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path fill="#079b50" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M6.5 14V6l7 8V6"/></svg>Nginx</button>
+          <button role="tab" id="tab-express" data-target="express" aria-controls="snippet"><i class="ex" aria-hidden="true">ex</i>Express</button>
+          <button role="tab" id="tab-cloudflare" data-target="cloudflare" aria-controls="snippet">
+            <svg class="cloud" viewBox="0 0 30 18" aria-hidden="true"><path fill="#ff961b" d="M0 16a5 5 0 0 1 4-5.2A3.5 3.5 0 0 1 7.5 6 8 8 0 0 1 23 8c5.2 0 7.5 4 7 8Z"/><path fill="#ef6c1b" d="M0 16q0-5 5-5h16l-3 5Z"/></svg>Cloudflare</button>
+          <button role="tab" id="tab-js" data-target="js" aria-controls="snippet"><i class="js" aria-hidden="true">JS</i><span><span class="wide">Reference </span>JS</span></button>
+          <button role="tab" id="tab-curl" data-target="curl" aria-controls="snippet"><svg class="ico"><use href="#i-terminal"/></svg>cURL</button>
+        </div>
+        <div id="snippet" role="tabpanel" tabindex="0" aria-labelledby="tab-nginx"><pre><code id="code" data-testid="config-output"></code></pre></div>
+        <p class="config-note" id="config-note"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="cli-dialog" aria-labelledby="cli-title">
+    <div class="section-head"><h2 id="cli-title">CLI guide</h2><button type="button" class="icon-button" id="close-guide" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <p>Run these commands from the RateCraft folder with Node 22. They use your last simulation settings.</p>
+    <pre id="cli-examples"></pre>
+    <p>Append <code>--json</code> to simulate or compare for machine-readable results. Use <code>node ratecraft.mjs --help</code> for all options.</p>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -43,7 +43,7 @@
   paths.text = paths.summary;
   paths.languages = paths.globe;
   const icon = name => '<svg class="icon i-' + name + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (paths[name] || paths.file) + '"/></svg>';
-  all('[data-icon]').forEach(el => el.replaceWith(demoNodes(icon(el.dataset.icon))));
+  all('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
   const query = new URLSearchParams(location.search);
   const demo = query.get('demo') === '1';
   let adapter;
@@ -63,7 +63,7 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2800);
   }
   function saveStatus(text) {
-    $('save').replaceChildren(demoNodes(icon(demo ? 'eye' : 'cloud') + esc(text)));
+    $('save').innerHTML = icon(demo ? 'eye' : 'cloud') + esc(text);
   }
   function flush() {
     clearTimeout(saveTimer);
@@ -105,7 +105,7 @@
   }
   function setUI(mode) {
     document.documentElement.dataset.ui = mode;
-    $('ui').replaceChildren(demoNodes(icon(mode === 'dark' ? 'sun' : 'moon')));
+    $('ui').innerHTML = icon(mode === 'dark' ? 'sun' : 'moon');
     $('ui').title = 'Use ' + (mode === 'dark' ? 'light' : 'dark') + ' mode';
     $('ui').setAttribute('aria-label', $('ui').title);
   }
@@ -222,8 +222,8 @@
   function renderEditor() {
     for (const b of all('[data-tab]')) b.setAttribute('aria-pressed', b.dataset.tab === tab);
     $('score').hidden = tab !== 'content';
-    panel.replaceChildren(demoNodes(tab === 'design' ? designPanel() : tab === 'sections' ? sectionsPanel() :
-      accordion({id:'personal',heading:labels.personal}) + state.layout.sections.map(accordion).join('') + addSection()));
+    panel.innerHTML = tab === 'design' ? designPanel() : tab === 'sections' ? sectionsPanel() :
+      accordion({id:'personal',heading:labels.personal}) + state.layout.sections.map(accordion).join('') + addSection();
     annotate();
   }
   function annotate() {
@@ -327,7 +327,7 @@
       const id = section.dataset.id;
       if (opened.has(id)) opened.delete(id); else opened.add(id);
       b.setAttribute('aria-expanded', opened.has(id));
-      b.lastElementChild.replaceWith(demoNodes(icon(opened.has(id) ? 'up' : 'down')));
+      b.lastElementChild.outerHTML = icon(opened.has(id) ? 'up' : 'down');
       section.lastElementChild.hidden = !opened.has(id);
     } else if (action === 'custom') {
       const next = L.addCustom(state);
@@ -493,7 +493,7 @@
     paper.dataset.density = state.layout.density;
     paper.dataset.size = state.layout.size;
     paper.setAttribute('aria-label','Page ' + (pages.childElementCount + 1));
-    paper.replaceChildren(demoNodes((state.layout.theme === 'nord' ? '<div class="column side"></div>' : '') + '<div class="column main"></div>'));
+    paper.innerHTML = (state.layout.theme === 'nord' ? '<div class="column side"></div>' : '') + '<div class="column main"></div>';
     pages.append(paper);
     return paper;
   }
@@ -549,7 +549,7 @@
     function fragment(cls, html) {
       const block = document.createElement('div');
       block.className = 'block ' + cls;
-      block.replaceChildren(demoNodes(html));
+      block.innerHTML = html;
       place(block);
     }
     fragment('paper-header',header(side));
@@ -613,7 +613,7 @@
   function toggleExpand() {
     const on = document.body.classList.toggle('expanded');
     const b = $('expand');
-    b.replaceChildren(demoNodes(icon(on ? 'shrink' : 'expand')));
+    b.innerHTML = icon(on ? 'shrink' : 'expand');
     b.title = on ? 'Return to editor' : 'Expand preview';
     b.setAttribute('aria-label',b.title);
     resize();
@@ -636,7 +636,7 @@
     if (jump.title === label) return;
     jump.title = label;
     jump.setAttribute('aria-label',label);
-    jump.replaceChildren(demoNodes(icon(shown ? 'edit' : 'eye') + '<span>' + (shown ? 'Editor' : 'Preview') + '</span>'));
+    jump.innerHTML = icon(shown ? 'edit' : 'eye') + '<span>' + (shown ? 'Editor' : 'Preview') + '</span>';
   }
   window.addEventListener('scroll',jumpLabel,{passive:true});
   const narrow = matchMedia('screen and (max-width: 1030px)');
@@ -670,46 +670,3 @@
   renderEditor();
   update();
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LogPrism · Access log analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="sample-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand">
+        <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40">
+          <defs>
+            <linearGradient id="face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#9098ff"/><stop offset="1" stop-color="#4141e9"/></linearGradient>
+            <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4d85ff"/><stop offset="1" stop-color="#26ceef"/></linearGradient>
+          </defs>
+          <path fill="url(#face)" d="M18.2 3.9Q20 1 21.8 3.9L38 33q1.4 2.8-1.7 2.8H23L14 20Z"/>
+          <path fill="url(#edge)" d="m18.2 3.9-16.5 29q-1.5 2.9 1.8 2.9H12l8.1-15.9L21 3q-1.7-1.4-2.8.9Z"/>
+          <path fill="#6759ff" d="m14 35.8 6.1-12 7.1 12Z"/>
+          <path fill="#3039bf" d="m20.1 19.9 9 15.9H25l-6.9-12Z"/>
+        </svg>
+        <h1>LogPrism</h1><span>Access log analyzer</span>
+      </div>
+      <div class="actions">
+        <div class="privacy"><span class="live-dot"></span>Local only</div>
+        <button id="theme-toggle" data-testid="theme-toggle" class="icon-button" type="button" aria-label="Dark theme" title="Toggle dark theme" aria-pressed="false"><i data-icon="moon"></i></button>
+        <div class="divider"></div>
+        <button type="button" id="copy" data-testid="copy-summary" class="btn" aria-label="Copy summary" title="Copy summary"><i data-icon="copy"></i><span>Copy summary</span></button>
+        <div class="dropdown">
+          <button type="button" class="btn primary" id="export" data-testid="export" aria-expanded="false" aria-controls="export-options"><i data-icon="download"></i><span>Export<span class="long"> report</span></span><i data-icon="chevron"></i></button>
+          <div id="export-options" class="menu" hidden>
+            <button id="download-html" type="button" data-testid="download-html"><i data-icon="code"></i>Download HTML report</button>
+            <button id="download-md" type="button" data-testid="download-md"><i data-icon="file"></i>Download Markdown</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside id="input-panel" class="panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title"><i data-icon="terminal"></i>Log input</h2>
+        <button type="button" id="input-toggle" aria-controls="inputs" aria-expanded="true"><span>Edit input</span><i data-icon="chevron"></i></button>
+      </div>
+      <form id="inputs">
+        <input type="file" id="local-file" data-testid="file-input" accept=".log,.txt,.jsonl,.ndjson,.json,text/plain" hidden>
+        <button type="button" class="btn wide" id="open-file" data-testid="open-file"><i data-icon="upload"></i>Open local file</button>
+        <div class="dropdown">
+          <button type="button" class="btn tinted wide" id="load-sample" data-testid="load-sample" aria-controls="samples" aria-expanded="false"><i data-icon="database"></i>Load sample log<i data-icon="chevron"></i></button>
+          <div id="samples" class="menu" hidden>
+            <button type="button" id="sample-nginx" data-testid="sample-nginx"><i data-icon="file"></i>Nginx combined</button>
+            <button type="button" id="sample-jsonl" data-testid="sample-jsonl"><i data-icon="code"></i>JSONL requests</button>
+          </div>
+        </div>
+        <fieldset id="format" data-testid="format">
+          <legend>Log format</legend>
+          <div class="segments">
+            <label><input type="radio" name="format" value="auto" checked><span>Auto</span></label>
+            <label><input type="radio" name="format" value="nginx"><span>Nginx</span></label>
+            <label><input type="radio" name="format" value="jsonl"><span>JSONL</span></label>
+          </div>
+        </fieldset>
+        <div class="editor">
+          <div class="editor-head">
+            <label for="log-input"><i data-icon="file"></i><span id="source">Paste access log</span></label>
+            <button type="button" id="clear" aria-label="Clear input" title="Clear input"><i data-icon="close"></i></button>
+          </div>
+          <textarea id="log-input" data-testid="log-input" aria-label="Access log text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Nginx or JSONL lines here…"></textarea>
+          <div class="editor-foot"><span id="line-count"></span><span id="detected"></span></div>
+        </div>
+        <h3><i data-icon="sliders"></i>Analysis settings</h3>
+        <div class="settings">
+          <label for="slow">Slow threshold</label>
+          <div class="unit"><input id="slow" data-testid="slow-threshold" type="number" min="0" value="500" required aria-label="Slow threshold in milliseconds"><span>ms</span></div>
+          <label for="top">Top N</label><input id="top" data-testid="top-n" type="number" min="1" value="10" required>
+          <label for="ip-threshold">IP threshold</label><input id="ip-threshold" data-testid="ip-threshold" type="number" min="0" value="200" required>
+        </div>
+        <button id="analyze" type="submit" class="btn primary wide" data-testid="analyze"><i data-icon="play"></i>Analyze</button>
+      </form>
+    </aside>
+
+    <section class="results" aria-labelledby="overview">
+      <div class="overview-line">
+        <h2 id="overview">Traffic overview</h2>
+        <div id="period" data-testid="time-range"></div>
+      </div>
+      <div id="summary" class="sr-only" data-testid="summary" role="status" aria-live="polite"></div>
+      <div id="stats" data-testid="stats"></div>
+      <div class="charts">
+        <section class="panel">
+          <div class="panel-head">
+            <h3><i data-icon="activity"></i>Traffic timeline</h3>
+            <div class="legend"><span>Requests</span><span>Errors</span></div>
+          </div>
+          <div id="timeline" data-testid="timeline"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3><i data-icon="pie"></i>Status distribution</h3></div>
+          <div id="status" data-testid="status-distribution"></div>
+        </section>
+      </div>
+      <div class="tables">
+        <section class="panel" id="paths" data-testid="top-paths"></section>
+        <section class="panel" id="ips" data-testid="top-ips"></section>
+        <section class="panel" id="slowest" data-testid="slowest"></section>
+        <section class="panel" id="clusters" data-testid="error-clusters"></section>
+      </div>
+      <section class="panel details" id="details" aria-label="Additional analysis"></section>
+    </section>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="panel-head">
+      <h2 id="detail-title"></h2>
+      <button class="icon-button" id="close-dialog" aria-label="Close details" type="button"><i data-icon="close"></i></button>
+    </div>
+    <input type="search" id="search" placeholder="Filter rows…" aria-label="Filter rows">
+    <div class="scroll" id="dialog-table"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob:; connect-src 'none'">
+  <title>SchemaForge · JSON Schema, TypeScript &amp; Zod</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9.5 3 .5-1h4l.8 2.6 2.1 1.2 2.7-.6 2 3.5-1.9 2v2.6l1.9 2-2 3.5-2.7-.6-2.1 1.2L14 22h-4l-.8-2.6-2.1-1.2-2.7.6-2-3.5 1.9-2v-2.6l-1.9-2 2-3.5 2.7.6 2.1-1.2.3-1.6Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4q0 3-3 3 3 0 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4q0 3 3 3-3 0-3 3v4a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7m4.5-2.5 9 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-format" viewBox="0 0 24 24"><path d="m3 18 11-11 3 3L6 21zm8-8 3 3M6 2v5M3.5 4.5h5M19 2v4m-2-2h4m-2 11v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="i-fields" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-optional" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 4.069"/><path d="M9 12h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <h1>
+        <svg class="mark" aria-hidden="true" viewBox="0 0 40 42" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="facet" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#a18aff"/><stop offset="1" stop-color="#6935ed"/></linearGradient></defs>
+          <path fill="#5225df" d="m2 28 18-10 18 10a2 2 0 0 1 0 3L21 41q-1 .6-2 0L2 31a2 2 0 0 1 0-3Z"/>
+          <path fill="var(--panel)" d="M0 22h40v3L20 36 0 25Z"/>
+          <path fill="#8255ff" d="m2 19 18-10 18 10a2 2 0 0 1 0 3L21 32q-1 .6-2 0L2 22a2 2 0 0 1 0-3Z"/>
+          <path fill="var(--panel)" d="M0 13h40v3L20 27 0 16Z"/>
+          <path fill="url(#facet)" d="M2 10 19 1q1-.6 2 0l17 9a2 2 0 0 1 0 3L21 23q-1 .6-2 0L2 13a2 2 0 0 1 0-3Z"/>
+          <path fill="#fff" d="m13 11.6 7-3.8 7 3.8-7 4Z"/>
+        </svg>
+        SchemaForge
+      </h1>
+      <nav aria-label="Workspace controls">
+        <span class="live"><i></i>Live inference</span>
+        <button type="button" id="settings" class="button" data-testid="settings" aria-haspopup="dialog"><svg class="icon"><use href="#i-settings"/></svg>Settings</button>
+        <button type="button" id="theme-toggle" data-testid="theme-toggle" class="button square" aria-label="Dark theme" aria-pressed="false" title="Toggle theme"><svg class="icon"><use id="theme-icon" href="#i-moon"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main id="workspace">
+    <div class="editors">
+      <section class="pane" id="samples" aria-labelledby="samples-title">
+        <header class="pane-head">
+          <h2 id="samples-title"><span class="emblem"><svg class="icon"><use href="#i-braces"/></svg></span>Samples<span id="sample-count"></span></h2>
+          <div class="presets">
+            <button type="button" class="button" id="load-example" data-testid="load-example" aria-expanded="false" aria-controls="examples">
+              <svg class="icon"><use href="#i-box"/></svg>Load example<svg class="icon small"><use href="#i-down"/></svg>
+            </button>
+            <div id="examples" hidden>
+              <button type="button" data-example="user">User profile</button>
+              <button type="button" data-example="order">Order with items</button>
+              <button type="button" data-example="webhook">Webhook event</button>
+              <button type="button" data-example="analytics">Analytics event</button>
+            </div>
+          </div>
+        </header>
+        <div class="toolbar">
+          <div class="tab-scroll">
+            <div id="sample-tabs" data-testid="sample-tabs" role="tablist" aria-label="JSON samples"></div>
+            <button type="button" id="add-sample" data-testid="add-sample" class="quiet"><svg class="icon"><use href="#i-plus"/></svg>Add sample</button>
+          </div>
+          <button type="button" class="quiet expand" aria-label="Expand samples" aria-pressed="false" title="Expand samples"><svg class="icon"><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="error" id="error" role="alert" aria-live="assertive" data-testid="parse-error" hidden></div>
+        <div class="codebox" id="input-panel" role="tabpanel">
+          <div class="numbers" aria-hidden="true"><pre id="input-lines"></pre></div>
+          <div class="source">
+            <div class="overlay" aria-hidden="true"><pre id="highlight"></pre></div>
+            <textarea spellcheck="false" id="sample-input" data-testid="sample-input" aria-label="JSON sample" autocorrect="off" autocapitalize="off" wrap="off" placeholder="Paste JSON here…"></textarea>
+          </div>
+        </div>
+        <footer>
+          <span id="validity" role="status"></span><span id="line-count" class="line-count"></span>
+          <span class="spacer"></span>
+          <button type="button" id="format" class="quiet" title="Format JSON"><svg class="icon"><use href="#i-format"/></svg>Format</button>
+          <button type="button" id="clear" class="quiet" aria-label="Clear sample" title="Clear sample"><svg class="icon"><use href="#i-trash"/></svg></button>
+        </footer>
+      </section>
+      <div class="connector" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></div>
+      <section class="pane" id="output" aria-labelledby="output-title">
+        <header class="pane-head">
+          <h2 id="output-title"><span class="emblem"><svg class="icon"><use href="#i-code"/></svg></span>Output</h2>
+          <div class="actions">
+            <button type="button" id="copy" data-testid="copy" class="button"><svg class="icon"><use href="#i-copy"/></svg>Copy</button>
+            <button type="button" id="download" data-testid="download" class="button primary"><svg class="icon"><use href="#i-download"/></svg>Download</button>
+          </div>
+        </header>
+        <div class="toolbar">
+          <div id="output-tabs" role="tablist" aria-label="Output format">
+            <button type="button" role="tab" id="tab-schema" data-testid="tab-schema" data-mode="schema" aria-controls="output-panel"><svg class="icon json-icon"><use href="#i-braces"/></svg>JSON Schema</button>
+            <button type="button" role="tab" id="tab-ts" data-testid="tab-ts" data-mode="ts" aria-controls="output-panel"><span class="ts-icon" aria-hidden="true">TS</span>TypeScript</button>
+            <button type="button" role="tab" id="tab-zod" data-testid="tab-zod" data-mode="zod" aria-controls="output-panel">
+              <svg width="20" height="18" viewBox="0 0 24 20" aria-hidden="true"><path fill="#2b6aaf" d="M5 0h14l5 6-12 14L0 6Z"/><path fill="#84b9fa" d="m1.8 6 4-4.7h5l-7 7zm4 4 8.5-8.6h4L8 12.4zM10 14l9-9 2 2-9 9z"/></svg>Zod
+            </button>
+          </div>
+          <button type="button" class="quiet expand" aria-label="Expand output" aria-pressed="false" title="Expand output"><svg class="icon"><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="codebox" role="tabpanel" id="output-panel">
+          <div class="numbers" aria-hidden="true"><pre id="output-lines"></pre></div>
+          <pre id="output-code" data-testid="output-code" tabindex="0" aria-label="Generated code"></pre>
+        </div>
+        <footer>
+          <span class="file"><svg class="icon"><use href="#i-file"/></svg><span id="filename"></span></span>
+          <span class="spacer"></span>
+          <span id="output-count"></span>
+        </footer>
+      </section>
+    </div>
+    <section id="stats" data-testid="stats" aria-label="Inference summary">
+      <div class="stat"><span><svg class="icon"><use href="#i-fields"/></svg></span><div><strong id="fields"></strong>Fields</div></div>
+      <div class="stat"><span><svg class="icon"><use href="#i-ok"/></svg></span><div><strong id="required"></strong>Required</div></div>
+      <div class="stat"><span><svg class="icon"><use href="#i-optional"/></svg></span><div><strong id="optional"></strong>Optional</div></div>
+      <div class="stat"><span><svg class="icon"><use href="#i-layers"/></svg></span><div><strong id="depth"></strong>Max depth</div></div>
+      <div class="type-group">Inferred types<div id="types"></div></div>
+    </section>
+    <div id="notes" role="status" hidden></div>
+  </main>
+  <dialog id="preferences" aria-labelledby="settings-title">
+    <form id="options">
+      <header><h2 id="settings-title">Generator settings</h2><button type="button" aria-label="Close settings" class="quiet" id="close"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <label>JSON Schema title<input name="title" required maxlength="80"></label>
+      <label>TypeScript and Zod root name<input name="root" required maxlength="80"></label>
+      <label class="switch"><input name="enums" type="checkbox">Detect repeated strings as enums</label>
+      <label class="switch"><input name="strict" type="checkbox">Reject extra object properties</label>
+      <label class="switch"><input name="bounds" type="checkbox">Use observed number and length limits</label>
+      <div class="actions"><button type="button" id="defaults" class="button">Reset defaults</button><button class="button primary" type="submit">Apply settings</button></div>
+    </form>
+  </dialog>
+  <div id="status" aria-live="polite" role="status"></div>
+</body>
+</html>

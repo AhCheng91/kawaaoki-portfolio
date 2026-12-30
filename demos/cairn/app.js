@@ -45,7 +45,7 @@
     fall:'M12 5v14l6-6m-6 6-6-6',check:'M4 13l5 5L20 6'
   };
   const icon = name => '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
-  all('[data-icon]').forEach(el=>el.replaceChildren(demoNodes(icon(el.dataset.icon))));
+  all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
   const query = L.params(location.search);
   const today = query.date || L.today();
@@ -95,7 +95,7 @@
     const dark = state.settings.theme==='dark' || (state.settings.theme==='system' && themePreference.matches);
     document.documentElement.dataset.theme=dark?'dark':'light';
     byId('theme').setAttribute('aria-pressed',String(dark));
-    byId('theme').replaceChildren(demoNodes(icon(dark?'sun':'moon')));
+    byId('theme').innerHTML=icon(dark?'sun':'moon');
   }
   function spark(points,key) {
     const values=points.map(p=>p[key]);
@@ -111,7 +111,7 @@
   function metrics() {
     const [last,data]=L.series(rows,month,2), points=L.trend(rows,month);
     const cards=[['income','Total income','in'],['expenses','Total expenses','diagonal'],['net','Net balance','wallet'],['savings','Savings rate','pig']];
-    byId('summary').replaceChildren(demoNodes(cards.map(([key,label,glyph])=>{
+    byId('summary').innerHTML=cards.map(([key,label,glyph])=>{
       const delta=L.change(data[key],last[key]);
       const status=key==='expenses'?budget.overall.status:data[key]<0?'Over':'';
       const good=(delta>0)!==(key==='expenses');
@@ -120,23 +120,23 @@
         <div class="figure">${key==='savings'?pct(data[key]):money(data[key])}</div>
         <div class="compare">${delta===null?'No prior comparison':`<b class="${!delta?'':good?'positive':'negative'}">${delta?icon(delta>0?'up':'fall'):''}${pct(Math.abs(delta))}</b> vs ${shortMonth(last.month)}`}</div>
         ${spark(points,key)}</article>`;
-    }).join('')));
+    }).join('');
   }
   const shade = p => p.grouped?'#95a1b8':cat(p.name).color;
   function donut(el,full=false) {
     const parts=L.breakdown(current,full?Infinity:5);
-    if (!parts.length) { el.replaceChildren(demoNodes(blank('No expense breakdown','Expenses appear here by category.'))); return; }
+    if (!parts.length) { el.innerHTML=blank('No expense breakdown','Expenses appear here by category.'); return; }
     const total=L.summary(current).expenses;
     const rings=L.arcs(parts,96,67).map(p=>`<path d="${p.path}" fill="${shade(p)}" stroke="var(--panel)" stroke-width="${parts.length===1?0:Math.min(2,p.share*2)}"><title>${esc(p.name)} · ${money(p.value)} · ${pct(p.share)}</title></path>`).join('');
     const key=parts.map(p=>`<li><i class="dot" style="background:${shade(p)}"></i><span title="${esc(p.name)}">${esc(p.name)}</span><b>${money(p.value)}</b><small>${Math.round(p.share)}%</small></li>`).join('');
-    el.replaceChildren(demoNodes(`<div class="donut"><svg role="img" aria-label="Expense shares" viewBox="-100 -100 200 200">${rings}</svg><div><small>Total spent</small><strong>${money(total)}</strong></div></div><ul class="legend">${key}</ul>`));
+    el.innerHTML=`<div class="donut"><svg role="img" aria-label="Expense shares" viewBox="-100 -100 200 200">${rings}</svg><div><small>Total spent</small><strong>${money(total)}</strong></div></div><ul class="legend">${key}</ul>`;
   }
   function chart(el,grouped=false) {
     const w=Math.max(280,el.clientWidth), h=el.clientHeight || 210;
     const points=grouped?L.series(rows,month):L.daily(current,month,'Expense',step);
     const keys=grouped?['income','expenses']:['value'];
     const max=Math.max(...points.flatMap(p=>keys.map(k=>p[k])));
-    if (!max) { el.replaceChildren(demoNodes(blank(grouped?'No transactions in six months':'No spending this month','Add a transaction to see activity.'))); return; }
+    if (!max) { el.innerHTML=blank(grouped?'No transactions in six months':'No spending this month','Add a transaction to see activity.'); return; }
     const ticks=L.chartScale(max);
     const label=n=>L.axisLabel(n,state.settings.base,ticks[1]);
     const left=Math.max(35,Math.max(...ticks.map(t=>label(t).length))*7.2+10), bottom=h-29, top=12;
@@ -158,7 +158,7 @@
         return `<g class="bar" data-tip="${tip}"><title>${tip}</title><path fill="${k==='income'?'var(--aqua)':'var(--bar)'}" d="M${bx} ${bottom}v${-height+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${bottom}Z"/><rect x="${bx}" y="0" width="${bw}" height="${bottom}" fill="transparent"/></g>`;
       }).join('');
     }).join('');
-    el.replaceChildren(demoNodes(`<svg role="img" aria-label="${grouped?'Income and expenses for six months':'Spending in '+month}" viewBox="0 0 ${w} ${h}">${grid}${bars}</svg>`));
+    el.innerHTML=`<svg role="img" aria-label="${grouped?'Income and expenses for six months':'Spending in '+month}" viewBox="0 0 ${w} ${h}">${grid}${bars}</svg>`;
   }
   function meter(percent,color='var(--bar)') {
     return `<div class="meter"><div style="width:${Math.min(100,percent)}%;background:${color}"></div></div>`;
@@ -187,45 +187,45 @@
     byId('budgetTitle').textContent=monthText(month);
     byId('copy').disabled=!state.budgets[L.shiftMonth(month,-1)];
     byId('copy').title=byId('copy').disabled?'No budgets set last month':'Copy the previous month’s limits';
-    byId('overall').replaceChildren(demoNodes(overallCard()));
-    byId('alerts').replaceChildren(demoNodes(alertList()));
-    byId('limits').replaceChildren(demoNodes(budget.lines.filter(b=>b.spent || b.limit).map(b=>`
+    byId('overall').innerHTML=overallCard();
+    byId('alerts').innerHTML=alertList();
+    byId('limits').innerHTML=budget.lines.filter(b=>b.spent || b.limit).map(b=>`
       <div class="limit ${b.status}">${categoryIcon(b.name)}<div>
         <div class="spread"><b>${esc(b.name)}</b><span>${money(b.spent)}${b.limit?' / '+money(b.limit):''}</span></div>
         ${meter(b.percent,'var(--signal)')}
         <div class="spread"><small>${allowance(b)}</small><small>${b.limit?pct(b.percent):''}</small></div>
-      </div>${statusTag(b)}</div>`).join('')||blank('Plan your spending','Use Edit budgets to add your first limit.')));
+      </div>${statusTag(b)}</div>`).join('')||blank('Plan your spending','Use Edit budgets to add your first limit.');
   }
   function showRecent() {
-    byId('recent').replaceChildren(demoNodes(current.slice(0,5).map(t=>`
+    byId('recent').innerHTML=current.slice(0,5).map(t=>`
       <button class="recent-row" data-edit="${t.id}">${categoryIcon(t.category)}
       <span title="${esc(t.note)}">${esc(t.note||t.category)}</span>
       <small>${esc(t.category)}</small>
       <small>${dateText(t.date,{month:'short',day:'numeric'})}</small>
-      <b class="${t.type}">${signed(t)}</b></button>`).join('')||blank('No transactions yet','Add income or expenses to get started.')));
-    byId('glance').replaceChildren(demoNodes(overallCard()+'<div class="top-mini"><h3>Top categories</h3>'+topList(3)+'</div>'));
+      <b class="${t.type}">${signed(t)}</b></button>`).join('')||blank('No transactions yet','Add income or expenses to get started.');
+    byId('glance').innerHTML=overallCard()+'<div class="top-mini"><h3>Top categories</h3>'+topList(3)+'</div>';
   }
   function ledger() {
     filtered=L.filter(rows,{...sorting,month:ledgerMonth,type:byId('filterType').value,category:byId('filterCategory').value,search:byId('search').value});
-    byId('count').replaceChildren(demoNodes(`<b>${filtered.length}</b> transaction${filtered.length===1?'':'s'} <span>Filtered net <b>${money(L.summary(filtered).net)}</b></span>`));
+    byId('count').innerHTML=`<b>${filtered.length}</b> transaction${filtered.length===1?'':'s'} <span>Filtered net <b>${money(L.summary(filtered).net)}</b></span>`;
     all('[data-sort]').forEach(btn=>{
       const key=btn.dataset.sort,active=sorting.sort===key;
-      btn.replaceChildren(demoNodes(key.charAt(0).toUpperCase()+key.slice(1)+icon(active?(sorting.order==='asc'?'up':'fall'):'transfer')));
+      btn.innerHTML=key.charAt(0).toUpperCase()+key.slice(1)+icon(active?(sorting.order==='asc'?'up':'fall'):'transfer');
       btn.closest('th').setAttribute('aria-sort',active?(sorting.order==='asc'?'ascending':'descending'):'none');
     });
-    byId('rows').replaceChildren(demoNodes(filtered.map(t=>`
+    byId('rows').innerHTML=filtered.map(t=>`
       <tr><td>${dateText(t.date,{month:'short',day:'numeric',year:'numeric'})}</td>
       <td class="note">${esc(t.note||'—')}</td><td><span class="category-cell">${categoryIcon(t.category)}${esc(t.category)}</span></td>
       <td>${t.type}</td><td>${t.method}</td><td class="right"><b class="${t.type}">${signed(t)}</b>
       ${t.currency===state.settings.base?'':'<small>'+L.format(t.amount,t.currency)+' '+t.currency+'</small>'}</td>
       <td>${['edit','duplicate','delete'].map((key,i)=>`<button class="icon-btn" data-${key}="${t.id}" data-testid="${key}-transaction" aria-label="${key} transaction" title="${key}">${icon(['edit','copy','trash'][i])}</button>`).join('')}</td></tr>`).join('')||
-      '<tr><td colspan="7">'+blank('No matching transactions','Try another month, reset the filters or add a transaction.')+'</td></tr>'));
+      '<tr><td colspan="7">'+blank('No matching transactions','Try another month, reset the filters or add a transaction.')+'</td></tr>';
   }
   function ledgerOptions() {
     const category=byId('filterCategory').value;
-    byId('filterCategory').replaceChildren(demoNodes('<option value="">All categories</option>'+options(state.categories.map(c=>c.name),category)));
+    byId('filterCategory').innerHTML='<option value="">All categories</option>'+options(state.categories.map(c=>c.name),category);
     const months=[...new Set([month,currentMonth,...rows.map(t=>t.date.slice(0,7))])].sort().reverse();
-    byId('filterMonth').replaceChildren(demoNodes('<option value="">All months</option>'+options(months,ledgerMonth)));
+    byId('filterMonth').innerHTML='<option value="">All months</option>'+options(months,ledgerMonth);
     if (!ledgerMonth) byId('filterMonth').value='';
     ledger();
   }
@@ -238,10 +238,10 @@
     byId('badge').textContent=budget.alerts.length;
     byId('mode').textContent=query.demo?'Demo preview':'Local workspace';
     byId('mode').title=query.demo?'Preview changes stay in memory':'Saved in this browser';
-    byId('month').replaceChildren(demoNodes(icon('calendar')+monthText(month)));
+    byId('month').innerHTML=icon('calendar')+monthText(month);
     byId('month').title=month+' · Choose month';
     byId('month').setAttribute('aria-label',month+' · Choose month');
-    byId('base').replaceChildren(demoNodes(options(L.currencies,state.settings.base)));
+    byId('base').innerHTML=options(L.currencies,state.settings.base);
     byId('prev').disabled=month==='1000-01';
     byId('next').disabled=month==='9999-12';
     byId('title').textContent=view.charAt(0).toUpperCase()+view.slice(1);
@@ -254,12 +254,12 @@
       chart(byId('spending'));
       donut(byId('distribution'));
       showRecent();
-      byId('alertPreview').replaceChildren(demoNodes(alertList()));
+      byId('alertPreview').innerHTML=alertList();
     } else if (view==='transactions') ledgerOptions();
     else if (view==='budgets') drawBudgets();
     else {
       donut(byId('fullDistribution'),true);
-      byId('topList').replaceChildren(demoNodes(topList(Infinity)));
+      byId('topList').innerHTML=topList(Infinity);
     }
     fitAmounts();
     if (view==='overview' || view==='reports') chart(byId('history'),true);
@@ -301,9 +301,9 @@
   let handleSubmit;
   function modal(title,body,save,submit,danger=false) {
     byId('dialogTitle').textContent=title;
-    byId('fields').replaceChildren(demoNodes(body));
+    byId('fields').innerHTML=body;
     byId('error').textContent='';
-    byId('actions').replaceChildren(demoNodes(save?`<button type="button" data-dismiss class="outline">Cancel</button><button type="submit" data-testid="save" class="${danger?'danger':'primary'}">${save}</button>`:''));
+    byId('actions').innerHTML=save?`<button type="button" data-dismiss class="outline">Cancel</button><button type="submit" data-testid="save" class="${danger?'danger':'primary'}">${save}</button>`:'';
     handleSubmit=submit;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop=0;
@@ -546,46 +546,3 @@
   if (initial.warnings.length) notice('Some local data was unavailable. Safe defaults are active for '+initial.warnings.join(', ')+'.');
   render();
 })();
-
-// The demo templates use escaped text and a small set of HTML and SVG elements.
-// Build only those elements. Text and attribute values never go through an HTML sink.
-function demoNodes(markup) {
-  const root = document.createDocumentFragment();
-  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", '#39':"'", '#x27':"'", nbsp:'\u00a0'};
-  const decode = value => value.replace(/&(amp|lt|gt|quot|apos|#39|#x27|nbsp);/g, (_, key) => entities[key]);
-  const html = new Set('a article b br button details div fieldset footer form h1 h2 h3 h4 h5 h6 hr i input label legend li option output p section select small span strong summary table tbody td textarea th thead time tr ul'.split(' '));
-  const svg = new Set('svg circle defs ellipse g line linearGradient path pattern polygon polyline radialGradient rect stop text title use'.split(' '));
-  const attrs = new Set(('id class title role type value name for min max step maxlength tabindex placeholder rows inputmode pattern colspan draggable rel target required selected checked disabled autofocus hidden readonly autocomplete spellcheck multiple open datetime alt list ' +
-    'cx cy d fill fill-opacity fill-rule font-family font-size font-weight height lengthAdjust letter-spacing offset opacity patternUnits points preserveAspectRatio r rx ry stop-color stop-opacity stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-opacity stroke-width text-anchor textLength transform vector-effect viewBox width x x1 x2 y y1 y2').split(' '));
-  let node = root;
-  for (const part of markup.matchAll(/<(\/?)(\w+)((?:"[^"]*"|'[^']*'|[^"'<>])*)>|[^<]+|</g)) {
-    const [text, end, tag, fields] = part;
-    if (!tag) {
-      node.append(document.createTextNode(decode(text)));
-      continue;
-    }
-    if (end) {
-      if (node.localName === tag) node = node.parentNode;
-      continue;
-    }
-    if (!html.has(tag) && !svg.has(tag)) continue;
-    const el = svg.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [, key, raw] of fields.matchAll(/([\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/g)) {
-      const value = decode(raw ? (/^['"]/.test(raw) ? raw.slice(1,-1) : raw) : '');
-      if (key === 'href') {
-        if (/^#[\w-]+$/.test(value) || (tag === 'a' && /^(?:https?:\/\/|mailto:|tel:)/i.test(value))) el.setAttribute(key, value);
-      } else if (key === 'style') {
-        for (const rule of value.split(';')) {
-          const [property, color] = rule.split(':');
-          if (/^(?:color|background|width|--(?:mix|color|tone|habit))$/.test(property) && /^(?:var\(--[\w-]+\)|[#\w.%-]+)$/.test(color)) el.style.setProperty(property, color);
-        }
-      } else if (attrs.has(key) || /^(?:data|aria)-/.test(key)) {
-        if ((key === 'fill' || key === 'stroke') && !/^(?:url\(#[\w-]+\)|var\(--[\w-]+\)|[#\w.%-]+|rgba?\([\d., %]+\))$/.test(value)) continue;
-        el.setAttribute(key, value);
-      }
-    }
-    node.append(el);
-    if (!['input','br','hr'].includes(tag) && !fields.trimEnd().endsWith('/')) node = el;
-  }
-  return root;
-}

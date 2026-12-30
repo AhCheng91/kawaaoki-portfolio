@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DiffVault — Compare JSON, YAML and CSV</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="change" viewBox="0 0 24 24"><path d="M3 14c5-14 13 10 18-4"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="type" viewBox="0 0 24 24"><path d="M3 18 9 4l6 14M5.5 13h7M16 11h3q2 0 2 2v5m0-4h-3a2 2 0 0 0 0 4q2 0 3-1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v9q0 2 2 2h2m-2.5-2.5L10 19l-2.5 2.5M18 16V7q0-2-2-2h-2m2.5-2.5L14 5l2.5 2.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2h3"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2M15 3h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2"/></symbol>
+    <symbol id="array" viewBox="0 0 24 24"><path d="M8 3H4v18h4m8-18h4v18h-4"/></symbol>
+    <symbol id="fold" viewBox="0 0 24 24"><path d="m7 4 5 5 5-5M7 20l5-5 5 5"/></symbol>
+    <symbol id="unfold" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap bar">
+      <h1>
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <path fill="#3544d9" d="M1 23.5 18 14l17 9.5L18 34z"/>
+          <path fill="var(--panel)" d="M1 19.9 18 10l17 9.9L18 30z"/>
+          <path fill="#5965ff" d="M1 17.3 18 7.6l17 9.7L18 27.5z"/>
+          <path fill="var(--panel)" d="M1 13.6 18 4l17 9.6L18 23.7z"/>
+          <path fill="#4655f4" d="M2.2 10.2 16.9 1.7q1.1-.7 2.2 0l14.7 8.5q1.2.7 0 1.5L18 21 2.2 11.7q-1.2-.8 0-1.5"/>
+          <path fill="#929dff" d="M18 21 2.2 11.7q-1.2-.8 0-1.5L16.9 1.7q1.1-.7 2.2 0L25 5.1 11.6 13z"/>
+        </svg>DiffVault
+      </h1>
+      <div class="local"><svg class="icon"><use href="#shield"/></svg>Runs locally</div>
+      <div class="examples">
+        <button type="button" class="btn" id="loadExample" data-testid="load-example" aria-controls="presets" aria-expanded="false">
+          <svg class="icon"><use href="#layers"/></svg>Load example<svg class="icon small"><use href="#down"/></svg>
+        </button>
+        <div id="presets" class="menu" hidden></div>
+      </div>
+      <button class="btn square" id="themeToggle" data-testid="theme-toggle" aria-label="Dark theme" title="Toggle theme" aria-pressed="false">
+        <svg class="icon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="editors" aria-label="Compare files">
+      <article class="pane before" id="beforePane" data-testid="before-pane">
+        <div class="pane-head">
+          <span class="direction"><svg class="icon"><use href="#minus"/></svg></span>
+          <h2><label for="before">Before</label></h2>
+          <span class="filename" id="beforeName"></span>
+          <div class="format">
+            <select id="beforeFormat" data-testid="before-format" aria-label="Before format">
+              <option value="auto">Auto</option><option value="json">JSON</option><option value="yaml">YAML</option><option value="csv">CSV</option>
+            </select>
+            <svg class="icon small"><use href="#down"/></svg>
+          </div>
+          <input type="file" id="beforeFile" accept=".json,.yaml,.yml,.csv,.txt" hidden>
+          <button class="plain upload" data-testid="before-upload" title="Upload before file" aria-label="Upload before file"><svg class="icon"><use href="#upload"/></svg></button>
+          <button class="plain size" title="Expand before editor" aria-label="Expand before editor" aria-pressed="false"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+        <div class="code">
+          <div class="gutter" aria-hidden="true"></div>
+          <div class="paint" aria-hidden="true"><pre></pre></div>
+          <textarea id="before" data-testid="before-input" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="beforeError" placeholder="Paste data or drop a file here"></textarea>
+        </div>
+        <div class="error" role="alert" aria-live="assertive" id="beforeError" hidden></div>
+      </article>
+      <article class="pane after" id="afterPane" data-testid="after-pane">
+        <div class="pane-head">
+          <span class="direction"><svg class="icon"><use href="#plus"/></svg></span>
+          <h2><label for="after">After</label></h2>
+          <span class="filename" id="afterName"></span>
+          <div class="format">
+            <select id="afterFormat" data-testid="after-format" aria-label="After format">
+              <option value="auto">Auto</option><option value="json">JSON</option><option value="yaml">YAML</option><option value="csv">CSV</option>
+            </select>
+            <svg class="icon small"><use href="#down"/></svg>
+          </div>
+          <input type="file" id="afterFile" accept=".json,.yaml,.yml,.csv,.txt" hidden>
+          <button class="plain upload" data-testid="after-upload" title="Upload after file" aria-label="Upload after file"><svg class="icon"><use href="#upload"/></svg></button>
+          <button class="plain size" title="Expand after editor" aria-label="Expand after editor" aria-pressed="false"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+        <div class="code">
+          <div class="gutter" aria-hidden="true"></div>
+          <div class="paint" aria-hidden="true"><pre></pre></div>
+          <textarea id="after" data-testid="after-input" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="afterError" placeholder="Paste data or drop a file here"></textarea>
+        </div>
+        <div class="error" role="alert" aria-live="assertive" id="afterError" hidden></div>
+      </article>
+      <button id="swap" class="btn square" title="Swap before and after" aria-label="Swap before and after"><svg class="icon"><use href="#move"/></svg></button>
+    </section>
+    <form class="options" id="options" aria-label="Comparison options">
+      <label>Key field<input id="keyField" data-testid="key-field" type="text" placeholder="e.g. id" spellcheck="false"></label>
+      <label>Tolerance<input id="tolerance" data-testid="tolerance" type="number" min="0" step="any" value="0"></label>
+      <label class="paths">Ignore paths<input id="ignorePaths" data-testid="ignore-paths" type="text" placeholder="*.updatedAt" spellcheck="false" title="Comma-separated globs or pointer paths"></label>
+      <label class="case"><input type="checkbox" id="ignoreCase" data-testid="ignore-case">Ignore case</label>
+      <div class="run">
+        <label class="live"><input type="checkbox" role="switch" id="live" data-testid="live-diff" checked>Live diff</label>
+        <button class="btn primary" type="submit" id="diffButton" data-testid="diff-button"><svg class="icon"><use href="#compare"/></svg>Run diff</button>
+      </div>
+    </form>
+    <div class="error" role="alert" aria-live="assertive" id="optionError" hidden></div>
+    <section aria-labelledby="resultsTitle" class="results" data-testid="results">
+      <div class="tools">
+        <h2 id="resultsTitle">Diff results</h2><span id="count"></span>
+        <label class="filter"><svg class="icon"><use href="#search"/></svg>
+          <input type="search" aria-label="Filter changes" id="filter" data-testid="filter" placeholder="Filter changes…">
+        </label>
+        <div class="actions">
+          <div class="split">
+            <button class="btn" id="exportMarkdown" data-testid="export-markdown" title="Download Markdown report"><svg class="icon"><use href="#download"/></svg>Export Markdown</button>
+            <button class="btn square" id="copyMarkdown" data-testid="copy-markdown" aria-label="Copy Markdown" title="Copy Markdown"><svg class="icon"><use href="#copy"/></svg></button>
+          </div>
+          <button class="btn" id="exportJson" data-testid="export-json" title="Download JSON report"><svg class="icon"><use href="#download"/></svg>Export JSON</button>
+        </div>
+      </div>
+      <div id="summary" class="stats" data-testid="summary" aria-live="polite" aria-atomic="true"></div>
+      <div class="review">
+        <div class="grid table-head">
+          <div class="path-head"><button id="foldAll" class="plain" aria-label="Collapse all" title="Collapse all"><svg class="icon"><use href="#fold"/></svg></button>Path</div>
+          <span>Change</span><span>Before</span><span></span><span>After</span>
+        </div>
+        <div id="tree" data-testid="diff-tree" aria-label="Difference tree"></div>
+        <div class="review-foot">
+          <label><input type="checkbox" id="showUnchanged">Show unchanged</label>
+          <span id="treeInfo" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
